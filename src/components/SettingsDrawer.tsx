@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Check, RotateCcw, X } from 'lucide-react';
+import { Check, Moon, RotateCcw, Sun, X } from 'lucide-react';
 import { UI_COPY } from '../data/content';
 import {
   BgModeOption,
@@ -9,8 +9,10 @@ import {
   ProjectsLayoutOption,
   RadiusOption,
   THEME_PALETTES,
+  ThemeMode,
   UserSettings,
   getEffectiveAccent,
+  getPaletteById,
 } from '../data/themes';
 
 interface SettingsDrawerProps {
@@ -18,6 +20,7 @@ interface SettingsDrawerProps {
   settings: UserSettings;
   onClose: () => void;
   onUpdate: (patch: Partial<UserSettings>) => void;
+  onSelectMode: (mode: ThemeMode) => void;
   onReset: () => void;
 }
 
@@ -26,6 +29,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
   settings,
   onClose,
   onUpdate,
+  onSelectMode,
   onReset,
 }) => {
   const [paletteFilter, setPaletteFilter] = useState<'all' | 'dark' | 'light'>('all');
@@ -97,6 +101,50 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
 
         {/* Drawer body */}
         <div className="flex flex-col gap-7 px-6 py-6">
+          {/* Dark / Light Mode Switch */}
+          <section>
+            <label className="mb-2.5 block text-xs font-semibold" style={{ color: 'var(--tayar-text-muted)' }}>
+              {settings.lang === 'ar' ? 'المظهر' : 'Appearance'}
+            </label>
+            <div
+              className="grid grid-cols-2 gap-1 p-1 border"
+              style={{
+                borderColor: 'var(--tayar-border)',
+                borderRadius: 'var(--tayar-radius-btn)',
+                backgroundColor: 'var(--tayar-bg)',
+              }}
+            >
+              {(['dark', 'light'] as const).map((mode) => {
+                const active = getPaletteById(settings.paletteId).mode === mode;
+                const Icon = mode === 'dark' ? Moon : Sun;
+                return (
+                  <button
+                    key={mode}
+                    type="button"
+                    onClick={() => onSelectMode(mode)}
+                    className="inline-flex h-9 items-center justify-center gap-2 text-xs font-semibold transition-colors"
+                    style={{
+                      borderRadius: 'calc(var(--tayar-radius-btn) - 2px)',
+                      backgroundColor: active ? 'var(--tayar-accent)' : 'transparent',
+                      color: active ? 'var(--tayar-accent-contrast)' : 'var(--tayar-text-muted)',
+                    }}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                    <span>
+                      {mode === 'dark'
+                        ? settings.lang === 'ar'
+                          ? 'داكن'
+                          : 'Dark'
+                        : settings.lang === 'ar'
+                        ? 'فاتح'
+                        : 'Light'}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+
           {/* Language */}
           <section>
             <label className="mb-2.5 block text-xs font-semibold" style={{ color: 'var(--tayar-text-muted)' }}>

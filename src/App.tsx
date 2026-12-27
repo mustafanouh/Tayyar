@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Header } from './components/Header';
 import { ProjectModal } from './components/ProjectModal';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
@@ -15,8 +15,10 @@ import { ThreeBackground } from './components/ThreeBackground';
 import { ProjectCategory, ProjectItem } from './data/content';
 import {
   DEFAULT_SETTINGS,
+  ThemeMode,
   UserSettings,
   applySettingsToDocument,
+  getPaletteById,
 } from './data/themes';
 
 const STORAGE_KEY = 'tayar_settings_v1';
@@ -47,8 +49,19 @@ export function App() {
   const [modalList, setModalList] = useState<ProjectItem[]>([]);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [contactMessage, setContactMessage] = useState<string>('');
+  const currentPalette = getPaletteById(settings.paletteId);
+  const lastDarkPaletteRef = useRef<string>(
+    currentPalette.mode === 'dark' ? currentPalette.id : 'obsidian-solar'
+  );
+  const lastLightPaletteRef = useRef<string>(
+    currentPalette.mode === 'light' ? currentPalette.id : 'alabaster-cobalt'
+  );
 
   useEffect(() => {
+    const pal = getPaletteById(settings.paletteId);
+    if (pal.mode === 'dark') lastDarkPaletteRef.current = pal.id;
+    else lastLightPaletteRef.current = pal.id;
+
     applySettingsToDocument(settings);
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
@@ -67,6 +80,25 @@ export function App() {
 
   const handleToggleLang = useCallback(() => {
     setSettings((prev) => ({ ...prev, lang: prev.lang === 'ar' ? 'en' : 'ar' }));
+  }, []);
+
+  const handleSetThemeMode = useCallback((targetMode: ThemeMode) => {
+    setSettings((prev) => {
+      const activePal = getPaletteById(prev.paletteId);
+      if (activePal.mode === targetMode) return prev;
+      const nextPaletteId =
+        targetMode === 'dark' ? lastDarkPaletteRef.current : lastLightPaletteRef.current;
+      return { ...prev, paletteId: nextPaletteId };
+    });
+  }, []);
+
+  const handleToggleTheme = useCallback(() => {
+    setSettings((prev) => {
+      const activePal = getPaletteById(prev.paletteId);
+      const nextPaletteId =
+        activePal.mode === 'dark' ? lastLightPaletteRef.current : lastDarkPaletteRef.current;
+      return { ...prev, paletteId: nextPaletteId };
+    });
   }, []);
 
   const handleJumpToProjects = useCallback((cat: ProjectCategory) => {
@@ -125,6 +157,8 @@ export function App() {
       {/* Header + subtle scroll progress bar */}
       <Header
         lang={settings.lang}
+        themeMode={currentPalette.mode}
+        onToggleTheme={handleToggleTheme}
         onToggleLang={handleToggleLang}
         onOpenSettings={() => setSettingsOpen(true)}
       />
@@ -160,6 +194,7 @@ export function App() {
         settings={settings}
         onClose={() => setSettingsOpen(false)}
         onUpdate={updateSettings}
+        onSelectMode={handleSetThemeMode}
         onReset={resetSettings}
       />
 

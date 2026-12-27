@@ -1,16 +1,20 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, SlidersHorizontal, X, Zap } from 'lucide-react';
+import { Menu, Moon, SlidersHorizontal, Sun, X, Zap } from 'lucide-react';
 import { UI_COPY } from '../data/content';
-import { Lang } from '../data/themes';
+import { Lang, ThemeMode } from '../data/themes';
 
 interface HeaderProps {
   lang: Lang;
+  themeMode: ThemeMode;
+  onToggleTheme: () => void;
   onToggleLang: () => void;
   onOpenSettings: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   lang,
+  themeMode,
+  onToggleTheme,
   onToggleLang,
   onOpenSettings,
 }) => {
@@ -75,6 +79,36 @@ export const Header: React.FC<HeaderProps> = ({
 
         {/* Zone 3: Language switch, Settings trigger, Primary CTA */}
         <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            className="tayar-btn-secondary inline-flex h-9 w-9 items-center justify-center shrink-0"
+            aria-label={
+              themeMode === 'dark'
+                ? lang === 'ar'
+                  ? 'التبديل إلى الوضع الفاتح'
+                  : 'Switch to light mode'
+                : lang === 'ar'
+                ? 'التبديل إلى الوضع الداكن'
+                : 'Switch to dark mode'
+            }
+            title={
+              themeMode === 'dark'
+                ? lang === 'ar'
+                  ? 'الوضع الفاتح'
+                  : 'Light mode'
+                : lang === 'ar'
+                ? 'الوضع الداكن'
+                : 'Dark mode'
+            }
+          >
+            {themeMode === 'dark' ? (
+              <Sun className="h-4 w-4" />
+            ) : (
+              <Moon className="h-4 w-4" />
+            )}
+          </button>
+
           <button
             type="button"
             onClick={onToggleLang}
