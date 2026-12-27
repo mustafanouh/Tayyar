@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --tayar-bg: #0b0d11;
+  --tayar-header-bg: rgba(11, 13, 17, 0.94);
+  --tayar-surface: rgba(20, 24, 31, 0.9);
+  --tayar-surface-solid: #14181f;
+  --tayar-surface-elevated: #1c222d;
+  --tayar-border: rgba(255, 255, 255, 0.11);
+  --tayar-border-strong: rgba(255, 255, 255, 0.22);
+  --tayar-text: #f3f4f6;
+  --tayar-text-muted: #a1a9b8;
+  --tayar-accent: #f59e0b;
+  --tayar-accent-hover: #fbbf24;
+  --tayar-accent-contrast: #111318;
+  --tayar-accent-soft: rgba(245, 158, 11, 0.14);
+  --tayar-secondary: #38bdf8;
+  --tayar-radius-card: 12px;
+  --tayar-radius-btn: 8px;
+  --tayar-section-py: 5.5rem;
+  --tayar-container-max: 1240px;
+}
+
+@layer base {
+  html {
+    font-family: "Roboto", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    background-color: var(--tayar-bg);
+    color: var(--tayar-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--tayar-bg);
+    color: var(--tayar-text);
+    overflow-x: clip;
+  }
+
+  /* Ensure Roboto is always used for numerals and Latin text even inside RTL */
+  .font-roboto {
+    font-family: "Roboto", "IBM Plex Sans Arabic", sans-serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--tayar-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tayar-container {
+  width: 100%;
+  max-width: var(--tayar-container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+.tayar-section {
+  padding-block: var(--tayar-section-py);
+}
+
+.tayar-card {
+  background-color: var(--tayar-surface);
+  border: 1px solid var(--tayar-border);
+  border-radius: var(--tayar-radius-card);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tayar-card-interactive:hover {
+  border-color: var(--tayar-accent);
+  transform: translateY(-2px);
+}
+
+.tayar-btn-primary {
+  background-color: var(--tayar-accent);
+  color: var(--tayar-accent-contrast);
+  border-radius: var(--tayar-radius-btn);
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 160ms ease;
+}
+
+.tayar-btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.tayar-btn-secondary {
+  background-color: var(--tayar-surface-solid);
+  color: var(--tayar-text);
+  border: 1px solid var(--tayar-border-strong);
+  border-radius: var(--tayar-radius-btn);
+  transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tayar-btn-secondary:hover {
+  border-color: var(--tayar-accent);
+  background-color: var(--tayar-surface-elevated);
+}
+
+.tayar-headline {
+  text-wrap: balance;
+}
+
+.tayar-nav-link {
+  position: relative;
+  color: var(--tayar-text-muted);
+  transition: color 160ms ease;
+}
+
+.tayar-nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -4px;
+  height: 1.5px;
+  background-color: var(--tayar-accent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tayar-nav-link:hover {
+  color: var(--tayar-text);
+}
+
+.tayar-nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--tayar-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--tayar-border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--tayar-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .tayar-card,
+  .tayar-btn-primary,
+  .tayar-btn-secondary,
+  .tayar-nav-link::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,144 @@
+import React, { useCallback, useEffect, useState } from 'react';
+import { Header } from './components/Header';
+import { ProjectModal } from './components/ProjectModal';
+import {
+  AboutSection,
+  ContactSection,
+  Footer,
+  HeroSection,
+  ProjectsSection,
+  ServicesSection,
+} from './components/Sections';
+import { SettingsDrawer } from './components/SettingsDrawer';
+import { ThreeBackground } from './components/ThreeBackground';
+import { ProjectCategory, ProjectItem } from './data/content';
+import {
+  DEFAULT_SETTINGS,
+  UserSettings,
+  applySettingsToDocument,
+} from './data/themes';
+
+const STORAGE_KEY = 'tayar_settings_v1';
+
+function loadInitialSettings(): UserSettings {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return DEFAULT_SETTINGS;
+    const parsed = JSON.parse(raw) as Partial<UserSettings>;
+    return {
+      ...DEFAULT_SETTINGS,
+      ...parsed,
+    };
+  } catch {
+    return DEFAULT_SETTINGS;
+  }
+}
+
+export function App() {
+  const [settings, setSettings] = useState<UserSettings>(() =>
+    typeof window !== 'undefined' ? loadInitialSettings() : DEFAULT_SETTINGS
+  );
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [projectCategory, setProjectCategory] = useState<ProjectCategory>('all');
+  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const [contactMessage, setContactMessage] = useState<string>('');
+
+  useEffect(() => {
+    applySettingsToDocument(settings);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+    } catch {
+      // ignore quota errors
+    }
+  }, [settings]);
+
+  const updateSettings = useCallback((patch: Partial<UserSettings>) => {
+    setSettings((prev) => ({ ...prev, ...patch }));
+  }, []);
+
+  const resetSettings = useCallback(() => {
+    setSettings(DEFAULT_SETTINGS);
+  }, []);
+
+  const handleToggleLang = useCallback(() => {
+    setSettings((prev) => ({ ...prev, lang: prev.lang === 'ar' ? 'en' : 'ar' }));
+  }, []);
+
+  const handleJumpToProjects = useCallback((cat: ProjectCategory) => {
+    setProjectCategory(cat);
+    const el = document.getElementById('projects');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
+
+  const handleRequestSimilar = useCallback(
+    (project: ProjectItem) => {
+      setActiveProject(null);
+      const title = settings.lang === 'ar' ? project.titleAr : project.titleEn;
+      const cap = settings.lang === 'ar' ? project.capacityAr : project.capacityEn;
+      setContactMessage(
+        settings.lang === 'ar'
+          ? `أرغب في طلب عرض سعر لمشروع مشابه لـ "${title}" (${cap}).`
+          : `I would like to request a quote for a project similar to "${title}" (${cap}).`
+      );
+      const el = document.getElementById('contact');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+    [settings.lang]
+  );
+
+  return (
+    <div className="relative min-h-screen overflow-x-clip">
+      {/* Live scroll-reactive 3D WebGL background */}
+      <ThreeBackground settings={settings} />
+
+      {/* Header */}
+      <Header
+        lang={settings.lang}
+        onToggleLang={handleToggleLang}
+        onOpenSettings={() => setSettingsOpen(true)}
+      />
+
+      {/* Main Content */}
+      <main className="relative z-10">
+        <HeroSection lang={settings.lang} />
+        <ServicesSection
+          lang={settings.lang}
+          onSelectCategory={handleJumpToProjects}
+        />
+        <ProjectsSection
+          lang={settings.lang}
+          layout={settings.projectsLayout}
+          category={projectCategory}
+          onCategoryChange={setProjectCategory}
+          onOpenProject={setActiveProject}
+        />
+        <AboutSection lang={settings.lang} />
+        <ContactSection
+          lang={settings.lang}
+          prefillMessage={contactMessage}
+        />
+      </main>
+
+      <Footer lang={settings.lang} />
+
+      {/* Color & Layout Settings Drawer */}
+      <SettingsDrawer
+        open={settingsOpen}
+        settings={settings}
+        onClose={() => setSettingsOpen(false)}
+        onUpdate={updateSettings}
+        onReset={resetSettings}
+      />
+
+      {/* Project Technical Specifications Modal */}
+      <ProjectModal
+        project={activeProject}
+        lang={settings.lang}
+        onClose={() => setActiveProject(null)}
+        onRequestSimilar={handleRequestSimilar}
+      />
+    </div>
+  );
+}
+
+export default App;

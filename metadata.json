@@ -1,0 +1,6 @@
+{
+  "name": "تيار | Tayar Electrical & Solar",
+  "description": "شركة تيار للخدمات الهندسية الكهربائية: التمديدات المنزلية والصناعية وأنظمة الطاقة الشمسية. Residential, industrial electrical installations and solar energy systems.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
