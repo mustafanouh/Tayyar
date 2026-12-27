@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Header } from './components/Header';
+import { LoadingScreen } from './components/LoadingScreen';
 import { ProjectModal } from './components/ProjectModal';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import {
@@ -50,10 +51,10 @@ export function App() {
   const [contactMessage, setContactMessage] = useState<string>('');
   const currentPalette = getPaletteById(settings.paletteId);
   const lastDarkPaletteRef = useRef<string>(
-    currentPalette.mode === 'dark' ? currentPalette.id : 'obsidian-solar'
+    currentPalette.mode === 'dark' ? currentPalette.id : 'forest-volt'
   );
   const lastLightPaletteRef = useRef<string>(
-    currentPalette.mode === 'light' ? currentPalette.id : 'alabaster-cobalt'
+    currentPalette.mode === 'light' ? currentPalette.id : 'nordic-sage'
   );
 
   useEffect(() => {
@@ -149,6 +150,9 @@ export function App() {
 
   return (
     <div className="relative min-h-screen overflow-x-clip">
+      {/* Brand Loading Screen (black in dark mode, white in light mode) */}
+      <LoadingScreen lang={settings.lang} themeMode={currentPalette.mode} />
+
       {/* Live scroll-reactive 3D WebGL background world */}
       <ThreeBackground settings={settings} />
 

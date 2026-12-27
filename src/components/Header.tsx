@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, Moon, SlidersHorizontal, Sun, X, Zap } from 'lucide-react';
+import { Menu, Moon, SlidersHorizontal, Sun, X } from 'lucide-react';
 import { UI_COPY } from '../data/content';
 import { Lang, ThemeMode } from '../data/themes';
 
@@ -44,24 +44,20 @@ export const Header: React.FC<HeaderProps> = ({
         borderBottom: `1px solid ${scrolled ? 'var(--tayar-border-strong)' : 'var(--tayar-border)'}`,
       }}
     >
-      <div className="tayar-container flex h-16 items-center justify-between gap-6">
+      <div className="tayar-container flex h-16 items-center justify-between gap-2 sm:gap-6">
         {/* Zone 1: Single clean Brand Wordmark */}
         <a
           href="#hero"
-          className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-1.5 sm:gap-2.5 text-base sm:text-lg font-bold tracking-tight whitespace-nowrap shrink-0"
           style={{ color: 'var(--tayar-text)' }}
         >
-          <span
-            className="inline-flex h-8 w-8 items-center justify-center shrink-0"
-            style={{
-              backgroundColor: 'var(--tayar-accent)',
-              color: 'var(--tayar-accent-contrast)',
-              borderRadius: 'var(--tayar-radius-btn)',
-            }}
-          >
-            <Zap className="h-4 w-4" strokeWidth={2.5} />
-          </span>
-          <span>{copy.brand}</span>
+          <img
+            src="/assets/tayar-logo.png"
+            alt={copy.brand}
+            className="h-9 w-9 sm:h-10 sm:w-10 shrink-0 object-contain select-none"
+            draggable={false}
+          />
+          <span>{lang === 'ar' ? 'تيار' : 'tayar'}</span>
         </a>
 
         {/* Zone 2: 4 concise single-line nav links */}
@@ -77,12 +73,12 @@ export const Header: React.FC<HeaderProps> = ({
           ))}
         </nav>
 
-        {/* Zone 3: Language switch, Settings trigger, Primary CTA */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Zone 3: Theme switch, Language switch, Settings trigger, Primary CTA */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={onToggleTheme}
-            className="tayar-btn-secondary inline-flex h-9 w-9 items-center justify-center shrink-0"
+            className="tayar-btn-secondary inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center shrink-0"
             aria-label={
               themeMode === 'dark'
                 ? lang === 'ar'
@@ -112,7 +108,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onToggleLang}
-            className="tayar-btn-secondary inline-flex h-9 items-center justify-center px-3 text-xs font-medium font-roboto whitespace-nowrap shrink-0"
+            className="tayar-btn-secondary inline-flex h-8 sm:h-9 items-center justify-center px-2.5 sm:px-3 text-xs font-medium font-roboto whitespace-nowrap shrink-0"
             aria-label={lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}
           >
             {copy.langSwitch}
@@ -121,7 +117,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onOpenSettings}
-            className="tayar-btn-secondary inline-flex h-9 items-center justify-center gap-1.5 px-3 text-xs font-medium whitespace-nowrap shrink-0"
+            className="tayar-btn-secondary inline-flex h-8 w-8 sm:h-9 sm:w-auto items-center justify-center gap-1.5 sm:px-3 text-xs font-medium whitespace-nowrap shrink-0"
             aria-label={copy.settingsLabel}
             title={copy.settingsLabel}
           >
@@ -139,7 +135,7 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="tayar-btn-secondary inline-flex h-9 w-9 items-center justify-center md:hidden shrink-0"
+            className="tayar-btn-secondary inline-flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center md:hidden shrink-0"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}

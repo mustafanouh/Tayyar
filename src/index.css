@@ -2,20 +2,20 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --tayar-bg: #0b0d11;
-  --tayar-header-bg: rgba(11, 13, 17, 0.94);
-  --tayar-surface: rgba(20, 24, 31, 0.9);
-  --tayar-surface-solid: #14181f;
-  --tayar-surface-elevated: #1c222d;
-  --tayar-border: rgba(255, 255, 255, 0.11);
-  --tayar-border-strong: rgba(255, 255, 255, 0.22);
-  --tayar-text: #f3f4f6;
-  --tayar-text-muted: #a1a9b8;
-  --tayar-accent: #f59e0b;
-  --tayar-accent-hover: #fbbf24;
-  --tayar-accent-contrast: #111318;
-  --tayar-accent-soft: rgba(245, 158, 11, 0.14);
-  --tayar-secondary: #38bdf8;
+  --tayar-bg: #091412;
+  --tayar-header-bg: rgba(9, 20, 18, 0.94);
+  --tayar-surface: rgba(14, 30, 27, 0.92);
+  --tayar-surface-solid: #0e1e1b;
+  --tayar-surface-elevated: #162c28;
+  --tayar-border: rgba(209, 250, 229, 0.11);
+  --tayar-border-strong: rgba(209, 250, 229, 0.23);
+  --tayar-text: #ecfdf5;
+  --tayar-text-muted: #99b8ad;
+  --tayar-accent: #10b981;
+  --tayar-accent-hover: #34d399;
+  --tayar-accent-contrast: #0e1116;
+  --tayar-accent-soft: rgba(16, 185, 129, 0.16);
+  --tayar-secondary: #f59e0b;
   --tayar-radius-card: 12px;
   --tayar-radius-btn: 8px;
   --tayar-section-py: 5.5rem;
@@ -161,6 +161,71 @@
   background: var(--tayar-accent);
 }
 
+/* Loading Screen Animations */
+@keyframes tayar-splash-logo-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tayar-splash-glow-pulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scaleX(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.08);
+  }
+}
+
+@keyframes tayar-splash-word-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tayar-splash-bar-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.tayar-splash-logo {
+  animation: tayar-splash-logo-in 600ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.tayar-splash-glow {
+  animation: tayar-splash-glow-pulse 1.5s ease-in-out infinite;
+}
+
+.tayar-splash-word {
+  opacity: 0;
+  animation: tayar-splash-word-in 520ms cubic-bezier(0.16, 1, 0.3, 1) 180ms forwards;
+}
+
+.tayar-splash-bar {
+  transform-origin: left center;
+  animation: tayar-splash-bar-fill 1180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+html[dir="rtl"] .tayar-splash-bar {
+  transform-origin: right center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -171,5 +236,14 @@
   .tayar-btn-secondary,
   .tayar-nav-link::after {
     transition: none;
+  }
+
+  .tayar-splash-logo,
+  .tayar-splash-glow,
+  .tayar-splash-word,
+  .tayar-splash-bar {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }

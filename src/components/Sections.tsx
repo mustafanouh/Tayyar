@@ -10,7 +10,6 @@ import {
   Mail,
   MapPin,
   Phone,
-  Zap,
 } from 'lucide-react';
 import {
   IMAGES,
@@ -1056,17 +1055,13 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
             <a href="#hero" className="inline-flex items-center gap-2.5 text-lg font-bold">
-              <span
-                className="inline-flex h-8 w-8 items-center justify-center"
-                style={{
-                  backgroundColor: 'var(--tayar-accent)',
-                  color: 'var(--tayar-accent-contrast)',
-                  borderRadius: 'var(--tayar-radius-btn)',
-                }}
-              >
-                <Zap className="h-4 w-4" strokeWidth={2.5} />
-              </span>
-              <span>{copy.brand}</span>
+              <img
+                src="/assets/tayar-logo.png"
+                alt={copy.brand}
+                className="h-10 w-10 shrink-0 object-contain select-none"
+                draggable={false}
+              />
+              <span>{lang === 'ar' ? 'تيار' : 'tayar'}</span>
             </a>
             <p
               className="mt-3 max-w-sm text-sm leading-relaxed"

@@ -42,7 +42,7 @@ export interface UserSettings {
 
 export const DEFAULT_SETTINGS: UserSettings = {
   lang: 'ar',
-  paletteId: 'obsidian-solar',
+  paletteId: 'forest-volt',
   customAccent: null,
   density: 'comfortable',
   radius: 'soft',
