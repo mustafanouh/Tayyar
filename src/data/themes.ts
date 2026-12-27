@@ -46,7 +46,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
   customAccent: null,
   density: 'comfortable',
   radius: 'soft',
-  projectsLayout: 'carousel',
+  projectsLayout: 'bento',
   containerWidth: 'standard',
   bgMode: 'grid',
   bgIntensity: 0.85,

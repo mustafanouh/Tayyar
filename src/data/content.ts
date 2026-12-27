@@ -469,7 +469,7 @@ export const UI_COPY: Record<
       kicker: 'سجل الأعمال السابقة',
       title: 'مشاريع حقيقية بنتائج قابلة للقياس',
       subtitle:
-        'استعرض أعمالنا بالطريقة التي تناسبك: معرض شرائح تفاعلي، شبكة بنتو، بطاقات متوازنة، أو قائمة مقارنة سريعة مع بحث وفرز فوري.',
+        'مختارات من أبرز مشاريعنا المنفّذة في الطاقة الشمسية والتمديدات الصناعية والمنزلية مع التفاصيل الفنية الكاملة.',
       filters: {
         all: 'الكل',
         solar: 'الطاقة الشمسية',
@@ -644,7 +644,7 @@ export const UI_COPY: Record<
       kicker: 'Project Portfolio',
       title: 'Completed Installations With Measurable Results',
       subtitle:
-        'Explore our delivered work the way you prefer: interactive showcase slider, asymmetric bento, clean grid, or compact index list with live search and sorting.',
+        'Selected solar, industrial, and residential installations presented with full technical specifications.',
       filters: {
         all: 'All',
         solar: 'Solar Energy',

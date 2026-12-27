@@ -12,7 +12,7 @@ import {
 } from './components/Sections';
 import { SettingsDrawer } from './components/SettingsDrawer';
 import { ThreeBackground } from './components/ThreeBackground';
-import { ProjectCategory, ProjectItem } from './data/content';
+import { ProjectItem } from './data/content';
 import {
   DEFAULT_SETTINGS,
   ThemeMode,
@@ -45,7 +45,6 @@ export function App() {
     typeof window !== 'undefined' ? loadInitialSettings() : DEFAULT_SETTINGS
   );
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [projectCategory, setProjectCategory] = useState<ProjectCategory>('all');
   const [modalList, setModalList] = useState<ProjectItem[]>([]);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [contactMessage, setContactMessage] = useState<string>('');
@@ -101,8 +100,7 @@ export function App() {
     });
   }, []);
 
-  const handleJumpToProjects = useCallback((cat: ProjectCategory) => {
-    setProjectCategory(cat);
+  const handleJumpToProjects = useCallback(() => {
     const el = document.getElementById('projects');
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
@@ -169,14 +167,11 @@ export function App() {
         <HeroSection lang={settings.lang} />
         <ServicesSection
           lang={settings.lang}
-          onSelectCategory={handleJumpToProjects}
+          onJumpToProjects={handleJumpToProjects}
         />
         <ProjectsSection
           lang={settings.lang}
           layout={settings.projectsLayout}
-          onLayoutChange={(layout) => updateSettings({ projectsLayout: layout })}
-          category={projectCategory}
-          onCategoryChange={setProjectCategory}
           onOpenProject={handleOpenProject}
         />
         <AboutSection lang={settings.lang} />

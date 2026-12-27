@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowDown,
   ArrowUpLeft,
@@ -7,21 +7,14 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
-  GalleryHorizontal,
-  LayoutGrid,
-  List,
   Mail,
   MapPin,
   Phone,
-  Rows3,
-  Search,
-  X,
   Zap,
 } from 'lucide-react';
 import {
   IMAGES,
   PROJECTS,
-  ProjectCategory,
   ProjectItem,
   SERVICES,
   UI_COPY,
@@ -174,12 +167,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang }) => {
 
 interface ServicesSectionProps {
   lang: Lang;
-  onSelectCategory: (cat: ProjectCategory) => void;
+  onJumpToProjects: () => void;
 }
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({
   lang,
-  onSelectCategory,
+  onJumpToProjects,
 }) => {
   const copy = UI_COPY[lang].services;
   const isAr = lang === 'ar';
@@ -278,7 +271,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   <div className="mt-7">
                     <button
                       type="button"
-                      onClick={() => onSelectCategory(service.id)}
+                      onClick={onJumpToProjects}
                       className="inline-flex items-center gap-1.5 text-sm font-semibold transition-opacity hover:opacity-80 whitespace-nowrap shrink-0"
                       style={{ color: 'var(--tayar-accent)' }}
                     >
@@ -300,244 +293,49 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
 /*                       Flexible Projects Showcase Section                   */
 /* -------------------------------------------------------------------------- */
 
-type SortOption = 'featured' | 'newest' | 'oldest';
-
 interface ProjectsSectionProps {
   lang: Lang;
   layout: ProjectsLayoutOption;
-  onLayoutChange: (layout: ProjectsLayoutOption) => void;
-  category: ProjectCategory;
-  onCategoryChange: (cat: ProjectCategory) => void;
   onOpenProject: (project: ProjectItem, listContext: ProjectItem[]) => void;
 }
 
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   lang,
   layout,
-  onLayoutChange,
-  category,
-  onCategoryChange,
   onOpenProject,
 }) => {
   const copy = UI_COPY[lang].projects;
   const isAr = lang === 'ar';
   const ArrowIcon = isAr ? ArrowUpLeft : ArrowUpRight;
 
-  const [query, setQuery] = useState('');
-  const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [slideIdx, setSlideIdx] = useState(0);
 
-  const counts = useMemo(() => {
-    return {
-      all: PROJECTS.length,
-      solar: PROJECTS.filter((p) => p.category === 'solar').length,
-      industrial: PROJECTS.filter((p) => p.category === 'industrial').length,
-      residential: PROJECTS.filter((p) => p.category === 'residential').length,
-    };
-  }, []);
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const list = PROJECTS.filter((p) => {
-      if (category !== 'all' && p.category !== category) return false;
-      if (!q) return true;
-      const hay = [
-        p.titleAr,
-        p.titleEn,
-        p.locationAr,
-        p.locationEn,
-        p.capacityAr,
-        p.capacityEn,
-        p.year,
-        p.summaryAr,
-        p.summaryEn,
-      ]
-        .join(' ')
-        .toLowerCase();
-      return hay.includes(q);
-    });
-
-    return [...list].sort((a, b) => {
-      if (sortBy === 'newest') return parseInt(b.year, 10) - parseInt(a.year, 10);
-      if (sortBy === 'oldest') return parseInt(a.year, 10) - parseInt(b.year, 10);
-      return Number(Boolean(b.featured)) - Number(Boolean(a.featured));
-    });
-  }, [category, query, sortBy]);
-
-  const safeSlideIdx = filtered.length > 0 ? slideIdx % filtered.length : 0;
-  const activeSlide = filtered[safeSlideIdx];
-
-  const handleCategoryChange = (key: ProjectCategory) => {
-    onCategoryChange(key);
-    setSlideIdx(0);
-  };
-
-  const resetFilters = () => {
-    onCategoryChange('all');
-    setQuery('');
-    setSortBy('featured');
-    setSlideIdx(0);
-  };
-
-  const filterKeys: ProjectCategory[] = ['all', 'solar', 'industrial', 'residential'];
-  const viewModes: Array<{ id: ProjectsLayoutOption; icon: React.ReactNode }> = [
-    { id: 'carousel', icon: <GalleryHorizontal className="h-4 w-4" /> },
-    { id: 'bento', icon: <LayoutGrid className="h-4 w-4" /> },
-    { id: 'grid', icon: <Rows3 className="h-4 w-4" /> },
-    { id: 'list', icon: <List className="h-4 w-4" /> },
-  ];
+  const safeSlideIdx = PROJECTS.length > 0 ? slideIdx % PROJECTS.length : 0;
+  const activeSlide = PROJECTS[safeSlideIdx];
 
   return (
     <section id="projects" className="tayar-section relative">
       <div className="tayar-container">
-        {/* Heading + View Switcher */}
-        <div className="mb-7 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <div
-              className="text-xs sm:text-sm font-semibold"
-              style={{ color: 'var(--tayar-accent)' }}
-            >
-              {copy.kicker}
-            </div>
-            <h2
-              className="tayar-headline mt-2 text-2xl sm:text-4xl font-bold tracking-tight"
-              style={{ color: 'var(--tayar-text)' }}
-            >
-              {copy.title}
-            </h2>
-            <p className="mt-3 text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tayar-text-muted)' }}>
-              {copy.subtitle}
-            </p>
-          </div>
-
-          {/* 4-Way Flexible View Mode Switcher */}
+        {/* Heading */}
+        <div className="mb-10 max-w-2xl">
           <div
-            className="flex flex-wrap items-center gap-1 p-1 border w-fit shrink-0"
-            style={{
-              backgroundColor: 'var(--tayar-surface-solid)',
-              borderColor: 'var(--tayar-border-strong)',
-              borderRadius: 'var(--tayar-radius-btn)',
-            }}
+            className="text-xs sm:text-sm font-semibold"
+            style={{ color: 'var(--tayar-accent)' }}
           >
-            {viewModes.map(({ id, icon }) => {
-              const active = layout === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => onLayoutChange(id)}
-                  className="inline-flex h-9 items-center gap-1.5 px-3 text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
-                  style={{
-                    borderRadius: 'calc(var(--tayar-radius-btn) - 2px)',
-                    backgroundColor: active ? 'var(--tayar-accent)' : 'transparent',
-                    color: active ? 'var(--tayar-accent-contrast)' : 'var(--tayar-text-muted)',
-                  }}
-                >
-                  {icon}
-                  <span>{copy.viewModes[id]}</span>
-                </button>
-              );
-            })}
+            {copy.kicker}
           </div>
+          <h2
+            className="tayar-headline mt-2 text-2xl sm:text-4xl font-bold tracking-tight"
+            style={{ color: 'var(--tayar-text)' }}
+          >
+            {copy.title}
+          </h2>
+          <p className="mt-3 text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tayar-text-muted)' }}>
+            {copy.subtitle}
+          </p>
         </div>
 
-        {/* Flexible Toolbar: Categories with Counts + Search + Sort */}
-        <div
-          className="tayar-card mb-8 flex flex-col gap-4 p-3.5 lg:flex-row lg:items-center lg:justify-between"
-          style={{ backgroundColor: 'var(--tayar-surface-solid)' }}
-        >
-          <div className="flex flex-wrap items-center gap-1.5">
-            {filterKeys.map((key) => {
-              const active = category === key;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => handleCategoryChange(key)}
-                  className="inline-flex h-9 items-center gap-2 px-3.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0"
-                  style={{
-                    borderRadius: 'var(--tayar-radius-btn)',
-                    backgroundColor: active ? 'var(--tayar-accent-soft)' : 'transparent',
-                    color: active ? 'var(--tayar-accent)' : 'var(--tayar-text-muted)',
-                    border: `1px solid ${active ? 'var(--tayar-accent)' : 'transparent'}`,
-                  }}
-                >
-                  <span>{copy.filters[key]}</span>
-                  <span className="font-roboto tabular-nums opacity-75">{counts[key]}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div className="relative flex-1 sm:flex-initial">
-              <Search
-                className="pointer-events-none absolute top-1/2 start-3 h-4 w-4 -translate-y-1/2"
-                style={{ color: 'var(--tayar-text-muted)' }}
-              />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setSlideIdx(0);
-                }}
-                placeholder={copy.searchPlaceholder}
-                className="h-9 w-full sm:w-64 border ps-9 pe-8 text-xs outline-none focus:border-[var(--tayar-accent)]"
-                style={{
-                  backgroundColor: 'var(--tayar-bg)',
-                  borderColor: 'var(--tayar-border-strong)',
-                  borderRadius: 'var(--tayar-radius-btn)',
-                  color: 'var(--tayar-text)',
-                }}
-              />
-              {query && (
-                <button
-                  type="button"
-                  onClick={() => setQuery('')}
-                  aria-label={copy.close}
-                  className="absolute top-1/2 end-2 -translate-y-1/2 p-1"
-                  style={{ color: 'var(--tayar-text-muted)' }}
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
-              )}
-            </div>
-
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortOption)}
-              aria-label={copy.sortLabel}
-              className="h-9 border px-3 text-xs font-medium outline-none focus:border-[var(--tayar-accent)]"
-              style={{
-                backgroundColor: 'var(--tayar-bg)',
-                borderColor: 'var(--tayar-border-strong)',
-                borderRadius: 'var(--tayar-radius-btn)',
-                color: 'var(--tayar-text)',
-              }}
-            >
-              <option value="featured">{copy.sortOptions.featured}</option>
-              <option value="newest">{copy.sortOptions.newest}</option>
-              <option value="oldest">{copy.sortOptions.oldest}</option>
-            </select>
-          </div>
-        </div>
-
-        {/* Empty State */}
-        {filtered.length === 0 ? (
-          <div className="tayar-card flex flex-col items-center justify-center gap-4 py-16 text-center px-6">
-            <p className="text-sm font-medium" style={{ color: 'var(--tayar-text-muted)' }}>
-              {copy.emptyTitle}
-            </p>
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="tayar-btn-secondary h-9 px-5 text-xs font-semibold"
-            >
-              {copy.resetFilters}
-            </button>
-          </div>
-        ) : layout === 'carousel' && activeSlide ? (
+        {layout === 'carousel' && activeSlide ? (
           /* -------------------- Mode 1: Cinematic Showcase Slider -------------------- */
           <div className="space-y-4">
             <div
@@ -560,14 +358,14 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 <div className="absolute bottom-4 inset-x-4 flex items-center justify-between gap-3">
                   <span className="rounded bg-black/65 px-3 py-1.5 text-xs font-roboto tabular-nums text-white border border-white/20">
                     {String(safeSlideIdx + 1).padStart(2, '0')} /{' '}
-                    {String(filtered.length).padStart(2, '0')}
+                    {String(PROJECTS.length).padStart(2, '0')}
                   </span>
 
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() =>
-                        setSlideIdx((prev) => (prev - 1 + filtered.length) % filtered.length)
+                        setSlideIdx((prev) => (prev - 1 + PROJECTS.length) % PROJECTS.length)
                       }
                       aria-label={copy.prev}
                       className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-white border border-white/25 hover:bg-black transition-colors"
@@ -580,7 +378,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                     </button>
                     <button
                       type="button"
-                      onClick={() => setSlideIdx((prev) => (prev + 1) % filtered.length)}
+                      onClick={() => setSlideIdx((prev) => (prev + 1) % PROJECTS.length)}
                       aria-label={copy.next}
                       className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-white border border-white/25 hover:bg-black transition-colors"
                     >
@@ -649,7 +447,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 <div className="mt-7">
                   <button
                     type="button"
-                    onClick={() => onOpenProject(activeSlide, filtered)}
+                    onClick={() => onOpenProject(activeSlide, PROJECTS)}
                     className="tayar-btn-primary inline-flex h-11 items-center gap-2 px-6 text-sm font-semibold whitespace-nowrap shrink-0"
                   >
                     <span>{copy.viewDetails}</span>
@@ -661,7 +459,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
             {/* Thumbnail Strip Selector */}
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-              {filtered.map((item, idx) => {
+              {PROJECTS.map((item, idx) => {
                 const active = idx === safeSlideIdx;
                 return (
                   <button
@@ -717,11 +515,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             className="tayar-card divide-y overflow-hidden"
             style={{ borderColor: 'var(--tayar-border)' }}
           >
-            {filtered.map((project) => (
+            {PROJECTS.map((project) => (
               <button
                 key={project.id}
                 type="button"
-                onClick={() => onOpenProject(project, filtered)}
+                onClick={() => onOpenProject(project, PROJECTS)}
                 className="group flex w-full flex-col gap-4 p-5 text-start transition-colors hover:bg-[var(--tayar-surface-elevated)] sm:flex-row sm:items-center sm:justify-between sm:p-6"
               >
                 <div className="flex items-center gap-4 min-w-0">
@@ -790,16 +588,15 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             ))}
           </div>
         ) : (
-          /* -------------------- Modes 3 & 4: Bento / Balanced Grid -------------------- */
+          /* -------------------- Modes 3 & 4: Bento (Default) / Balanced Grid -------------------- */
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((project, index) => {
-              const isWideBento =
-                layout === 'bento' && category === 'all' && !query && index === 0;
+            {PROJECTS.map((project, index) => {
+              const isWideBento = layout === 'bento' && index === 0;
               return (
                 <button
                   key={project.id}
                   type="button"
-                  onClick={() => onOpenProject(project, filtered)}
+                  onClick={() => onOpenProject(project, PROJECTS)}
                   className={`tayar-card tayar-card-interactive group flex flex-col overflow-hidden text-start ${
                     isWideBento ? 'md:col-span-2 lg:col-span-2' : ''
                   }`}
