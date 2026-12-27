@@ -1,5 +1,12 @@
 import React, { useEffect } from 'react';
-import { ArrowUpLeft, ArrowUpRight, Check, X } from 'lucide-react';
+import {
+  ArrowUpLeft,
+  ArrowUpRight,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  X,
+} from 'lucide-react';
 import { ProjectItem, UI_COPY } from '../data/content';
 import { Lang } from '../data/themes';
 import { ImageWithFallback } from './ImageWithFallback';
@@ -10,6 +17,9 @@ interface ProjectModalProps {
   lang: Lang;
   onClose: () => void;
   onRequestSimilar: (project: ProjectItem) => void;
+  onNavigate?: (direction: 'prev' | 'next') => void;
+  currentIndex?: number;
+  totalCount?: number;
 }
 
 export const ProjectModal: React.FC<ProjectModalProps> = ({
@@ -17,20 +27,26 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   lang,
   onClose,
   onRequestSimilar,
+  onNavigate,
+  currentIndex = 0,
+  totalCount = 0,
 }) => {
+  const isAr = lang === 'ar';
+
   useEffect(() => {
     if (!project) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
+      if (onNavigate && e.key === 'ArrowRight') onNavigate(isAr ? 'prev' : 'next');
+      if (onNavigate && e.key === 'ArrowLeft') onNavigate(isAr ? 'next' : 'prev');
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [project, onClose]);
+  }, [project, onClose, onNavigate, isAr]);
 
   if (!project) return null;
 
   const copy = UI_COPY[lang].projects;
-  const isAr = lang === 'ar';
   const ArrowIcon = isAr ? ArrowUpLeft : ArrowUpRight;
 
   return (
@@ -44,11 +60,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
         type="button"
         onClick={onClose}
         aria-label={copy.close}
-        className="fixed inset-0 bg-black/70"
+        className="fixed inset-0 bg-black/72"
       />
 
       <div
-        className="relative z-10 flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden border shadow-2xl"
+        className="relative z-10 flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden border shadow-2xl"
         style={{
           backgroundColor: 'var(--tayar-surface-solid)',
           borderColor: 'var(--tayar-border-strong)',
@@ -67,16 +83,23 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             <SchematicCard lang={lang} />
           )}
 
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={copy.close}
-            className="absolute top-4 end-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-white border border-white/20 hover:bg-black transition-colors"
-          >
-            <X className="h-4 w-4" />
-          </button>
+          <div className="absolute top-4 inset-x-4 flex items-center justify-between gap-3">
+            {totalCount > 1 && (
+              <span className="rounded bg-black/65 px-3 py-1.5 text-xs font-roboto tabular-nums text-white border border-white/20">
+                {String(currentIndex + 1).padStart(2, '0')} / {String(totalCount).padStart(2, '0')}
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={copy.close}
+              className="ms-auto inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-white border border-white/20 hover:bg-black transition-colors"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
 
           <div className="absolute bottom-5 inset-x-6 text-white">
             <div className="flex flex-wrap items-center gap-2 text-xs text-white/80 font-medium">
@@ -162,22 +185,50 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
             </ul>
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center justify-end gap-3">
-            <button
-              type="button"
-              onClick={onClose}
-              className="tayar-btn-secondary h-10 px-5 text-sm font-medium whitespace-nowrap shrink-0"
-            >
-              {copy.close}
-            </button>
-            <button
-              type="button"
-              onClick={() => onRequestSimilar(project)}
-              className="tayar-btn-primary inline-flex h-10 items-center gap-2 px-5 text-sm font-semibold whitespace-nowrap shrink-0"
-            >
-              <span>{copy.requestSimilar}</span>
-              <ArrowIcon className="h-4 w-4" />
-            </button>
+          <div
+            className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t pt-5"
+            style={{ borderColor: 'var(--tayar-border)' }}
+          >
+            {onNavigate && totalCount > 1 ? (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('prev')}
+                  className="tayar-btn-secondary inline-flex h-10 items-center gap-1.5 px-3.5 text-xs font-medium whitespace-nowrap shrink-0"
+                >
+                  {isAr ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
+                  <span>{copy.prev}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('next')}
+                  className="tayar-btn-secondary inline-flex h-10 items-center gap-1.5 px-3.5 text-xs font-medium whitespace-nowrap shrink-0"
+                >
+                  <span>{copy.next}</span>
+                  {isAr ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+                </button>
+              </div>
+            ) : (
+              <div />
+            )}
+
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={onClose}
+                className="tayar-btn-secondary h-10 px-5 text-sm font-medium whitespace-nowrap shrink-0"
+              >
+                {copy.close}
+              </button>
+              <button
+                type="button"
+                onClick={() => onRequestSimilar(project)}
+                className="tayar-btn-primary inline-flex h-10 items-center gap-2 px-5 text-sm font-semibold whitespace-nowrap shrink-0"
+              >
+                <span>{copy.requestSimilar}</span>
+                <ArrowIcon className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         </div>
       </div>

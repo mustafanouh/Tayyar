@@ -42,9 +42,9 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
 
   const densityItems: DensityOption[] = ['compact', 'comfortable', 'spacious'];
   const radiusItems: RadiusOption[] = ['sharp', 'soft', 'rounded'];
-  const layoutItems: ProjectsLayoutOption[] = ['bento', 'grid', 'list'];
+  const layoutItems: ProjectsLayoutOption[] = ['carousel', 'bento', 'grid', 'list'];
   const widthItems: ContainerWidthOption[] = ['standard', 'wide'];
-  const bgItems: BgModeOption[] = ['core', 'grid', 'minimal'];
+  const bgItems: BgModeOption[] = ['grid', 'minimal'];
 
   return (
     <div
@@ -329,7 +329,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                 <span className="mb-2 block text-xs" style={{ color: 'var(--tayar-text-muted)' }}>
                   {copy.projectsLayout}
                 </span>
-                <div className="grid grid-cols-3 gap-1.5">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                   {layoutItems.map((val) => {
                     const active = settings.projectsLayout === val;
                     return (
@@ -390,7 +390,7 @@ export const SettingsDrawer: React.FC<SettingsDrawerProps> = ({
                 <span className="mb-2 block text-xs" style={{ color: 'var(--tayar-text-muted)' }}>
                   {copy.bgMode}
                 </span>
-                <div className="grid grid-cols-3 gap-1.5">
+                <div className="grid grid-cols-2 gap-1.5">
                   {bgItems.map((val) => {
                     const active = settings.bgMode === val;
                     return (

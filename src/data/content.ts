@@ -119,15 +119,15 @@ export const SERVICES: ServiceItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'al-noor-solar',
+    id: 'aleppo-industrial-solar',
     category: 'solar',
     image: IMAGES.solarFarm,
     featured: true,
     year: '2026',
     titleAr: 'محطة طاقة شمسية لمنطقة صناعية',
     titleEn: 'Industrial Park Solar Array',
-    locationAr: 'المنطقة الصناعية الثانية، الرياض',
-    locationEn: 'Second Industrial City, Riyadh',
+    locationAr: 'المدينة الصناعية الشيخ نجار، حلب',
+    locationEn: 'Sheikh Najjar Industrial City, Aleppo',
     capacityAr: '4.2 ميجاوات ذروة',
     capacityEn: '4.2 MWp',
     durationAr: '18 أسبوعاً',
@@ -141,25 +141,25 @@ export const PROJECTS: ProjectItem[] = [
     specsAr: [
       '6,800 لوح شمسي ثنائي الوجه عالي الكفاءة',
       '14 محول طاقة مركزي بقدرة 300 كيلووات',
-      'منظومة حماية وتأريض مخصصة للبيئات الصحراوية',
-      'ربط مباشر مع لوحة الجهد المتوسط 13.8 ك.ف',
+      'منظومة حماية وتأريض مخصصة للبيئات الحارة والمغبرة',
+      'ربط مباشر مع لوحة الجهد المتوسط 20 ك.ف',
     ],
     specsEn: [
       '6,800 high-efficiency bifacial photovoltaic modules',
       '14 string inverters rated at 300 kW each',
-      'Desert-grade surge protection and deep earthing grid',
-      'Direct tie-in to the 13.8 kV medium-voltage switchgear',
+      'Heavy-duty surge protection and deep earthing grid',
+      'Direct tie-in to the 20 kV medium-voltage switchgear',
     ],
   },
   {
-    id: 'gulf-switchgear',
+    id: 'lv-switchgear-upgrade',
     category: 'industrial',
     image: IMAGES.switchgear,
     year: '2025',
     titleAr: 'تأهيل غرفة توزيع الجهد المنخفض',
     titleEn: 'Main LV Switchgear Modernization',
-    locationAr: 'مدينة الملك عبدالله الاقتصادية',
-    locationEn: 'King Abdullah Economic City',
+    locationAr: 'منطقة الليرمون الصناعية، حلب',
+    locationEn: 'Al-Layramoun Industrial Area, Aleppo',
     capacityAr: '3,200 أمبير',
     capacityEn: '3,200 A',
     durationAr: '7 أسابيع',
@@ -184,14 +184,14 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: 'al-rawda-villa',
+    id: 'architectural-villa',
     category: 'residential',
     image: IMAGES.residential,
     year: '2026',
     titleAr: 'تأسيس فيلا سكنية معمارية ذكية',
     titleEn: 'Smart Architectural Residence Wiring',
-    locationAr: 'حي حطين، الرياض',
-    locationEn: 'Hittin District, Riyadh',
+    locationAr: 'حي الشهباء، حلب',
+    locationEn: 'Al-Shahba District, Aleppo',
     capacityAr: '200 أمبير — 3 فاز',
     capacityEn: '200 A — 3-Phase',
     durationAr: '10 أسابيع',
@@ -216,14 +216,14 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: 'masar-rooftop',
+    id: 'commercial-rooftop',
     category: 'solar',
     image: IMAGES.hero,
     year: '2025',
     titleAr: 'منظومة شمسية لسطح برج تجاري',
     titleEn: 'Commercial Rooftop Solar Installation',
-    locationAr: 'واجهة جدة للأعمال',
-    locationEn: 'Jeddah Business Waterfront',
+    locationAr: 'حي الموكامبو، حلب',
+    locationEn: 'Mokambo District, Aleppo',
     capacityAr: '850 كيلووات ذروة',
     capacityEn: '850 kWp',
     durationAr: '9 أسابيع',
@@ -231,31 +231,31 @@ export const PROJECTS: ProjectItem[] = [
     summaryAr:
       'تثبيت ألواح شمسية خفيفة الوزن غير نافذة للعزل المائي فوق سطح مبنى إداري زجاجي مع ربط لحظي بنظام إدارة الطاقة.',
     summaryEn:
-      'Non-penetrating ballasted solar array engineered above a glass corporate headquarters, integrated with live building energy management metering.',
+      'Non-penetrating ballasted solar array engineered above a glass corporate building, integrated with live energy management metering.',
     outcomeAr: 'تغطية 51% من أحمال التكييف والإضاءة خلال ساعات الذروة.',
     outcomeEn: 'Covered 51% of peak daytime HVAC and lighting electricity load.',
     specsAr: [
-      'قواعد تثبيت ألمنيوم مؤكسد مقاومة لملوحة الساحل',
+      'قواعد تثبيت ألمنيوم مؤكسد مقاومة للعوامل الجوية',
       'تمديدات DC داخل مجاري مجلفنة مع قواطع إطفاء سريع',
       'تكامل كامل مع نظام عدادات التبادل الشبكي',
-      'صيانة وغسيل دوري مؤتمت كل 4 أسابيع',
+      'صيانة وتنظيف دوري للألواح كل 4 أسابيع',
     ],
     specsEn: [
-      'Anodized aluminum mounts rated for coastal salt-mist corrosion',
+      'Anodized aluminum mounts rated for year-round outdoor exposure',
       'Rapid-shutdown DC disconnects inside galvanized raceways',
-      'Net-metering integration with utility revenue-grade meters',
+      'Net-metering integration with revenue-grade meters',
       'Scheduled dry-brush and wash maintenance every 4 weeks',
     ],
   },
   {
-    id: 'delta-factory',
+    id: 'food-plant-power',
     category: 'industrial',
     image: IMAGES.factory,
     year: '2025',
     titleAr: 'شبكة تغذية وإنارة لمصنع أغذية آلي',
     titleEn: 'Automated Food Plant Power & Lighting',
-    locationAr: 'مدينة سدير الصناعية',
-    locationEn: 'Sudair Industrial City',
+    locationAr: 'المنطقة الصناعية، حلب',
+    locationEn: 'Industrial Zone, Aleppo',
     capacityAr: '1.8 ميجاوات',
     capacityEn: '1.8 MW',
     durationAr: '12 أسبوعاً',
@@ -280,13 +280,13 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: 'yasmin-compound',
+    id: 'residential-complex',
     category: 'residential',
     year: '2026',
-    titleAr: 'تمديدات مجمع الياسمين السكني',
-    titleEn: 'Al-Yasmin Residential Complex Grid',
-    locationAr: 'الخبر، المنطقة الشرقية',
-    locationEn: 'Al-Khobar, Eastern Province',
+    titleAr: 'تمديدات مجمع سكني متكامل',
+    titleEn: 'Residential Complex Power Grid',
+    locationAr: 'حلب الجديدة، حلب',
+    locationEn: 'New Aleppo, Aleppo',
     capacityAr: '16 وحدة سكنية',
     capacityEn: '16 Residential Units',
     durationAr: '16 أسبوعاً',
@@ -345,6 +345,14 @@ export const UI_COPY: Record<
       title: string;
       subtitle: string;
       filters: Record<ProjectCategory, string>;
+      viewModes: { carousel: string; bento: string; grid: string; list: string };
+      searchPlaceholder: string;
+      sortLabel: string;
+      sortOptions: { featured: string; newest: string; oldest: string };
+      emptyTitle: string;
+      resetFilters: string;
+      prev: string;
+      next: string;
       viewDetails: string;
       close: string;
       capacityLabel: string;
@@ -411,12 +419,12 @@ export const UI_COPY: Record<
       radius: string;
       radiusOptions: { sharp: string; soft: string; rounded: string };
       projectsLayout: string;
-      projectsLayoutOptions: { bento: string; grid: string; list: string };
+      projectsLayoutOptions: { carousel: string; bento: string; grid: string; list: string };
       containerWidth: string;
       containerWidthOptions: { standard: string; wide: string };
       bgTitle: string;
       bgMode: string;
-      bgModeOptions: { core: string; grid: string; minimal: string };
+      bgModeOptions: { grid: string; minimal: string };
       bgIntensity: string;
       motion: string;
       motionOn: string;
@@ -461,13 +469,30 @@ export const UI_COPY: Record<
       kicker: 'سجل الأعمال السابقة',
       title: 'مشاريع حقيقية بنتائج قابلة للقياس',
       subtitle:
-        'نماذج من أعمالنا في التمديدات المنزلية والصناعية ومحطات الطاقة الشمسية، اضغط على أي مشروع لاستعراض المواصفات الفنية الكاملة.',
+        'استعرض أعمالنا بالطريقة التي تناسبك: معرض شرائح تفاعلي، شبكة بنتو، بطاقات متوازنة، أو قائمة مقارنة سريعة مع بحث وفرز فوري.',
       filters: {
         all: 'الكل',
         solar: 'الطاقة الشمسية',
         industrial: 'صناعية',
         residential: 'منزلية',
       },
+      viewModes: {
+        carousel: 'معرض',
+        bento: 'بنتو',
+        grid: 'شبكة',
+        list: 'قائمة',
+      },
+      searchPlaceholder: 'ابحث باسم المشروع أو المدينة أو القدرة...',
+      sortLabel: 'ترتيب:',
+      sortOptions: {
+        featured: 'الأبرز',
+        newest: 'الأحدث',
+        oldest: 'الأقدم',
+      },
+      emptyTitle: 'لا توجد مشاريع مطابقة لبحثك الحالي.',
+      resetFilters: 'إعادة ضبط الفلاتر',
+      prev: 'السابق',
+      next: 'التالي',
       viewDetails: 'التفاصيل الفنية',
       close: 'إغلاق',
       capacityLabel: 'القدرة / النطاق',
@@ -505,7 +530,7 @@ export const UI_COPY: Record<
         { value: '10 سنوات', label: 'ضمان أداء على تركيبات الطاقة الشمسية' },
       ],
       certTitle: 'الاعتمادات ومعايير التنفيذ',
-      certList: ['IEC 60364', 'SBC 401', 'IEEE 1547', 'ISO 9001:2015', 'IP66 Industrial'],
+      certList: ['IEC 60364', 'EN 50110', 'IEEE 1547', 'ISO 9001:2015', 'IP66 Industrial'],
     },
     contact: {
       kicker: 'تواصل معنا',
@@ -514,19 +539,19 @@ export const UI_COPY: Record<
         'تواصل معنا مباشرة عبر القنوات الرسمية أو منصات التواصل الاجتماعي وسيرد عليك مهندس مختص لترتيب المعاينة وتقديم العرض المناسب.',
       infoTitle: 'بيانات التواصل المباشر',
       addressLabel: 'العنوان',
-      addressValue: 'طريق الملك فهد، برج الأعمال الهندسي، الطابق الرابع، الرياض',
+      addressValue: 'سوريا، حلب',
       phoneLabel: 'الهاتف',
-      phoneValue: '+966 11 480 2910',
+      phoneValue: '+963 944 123 456',
       emailLabel: 'البريد الإلكتروني',
-      emailValue: 'engineering@tayar-power.com',
+      emailValue: 'tayar@gmail.com',
       hoursLabel: 'ساعات العمل',
-      hoursValue: 'الأحد – الخميس · 08:00 صباحاً – 06:00 مساءً',
+      hoursValue: 'السبت – الخميس · 09:00 صباحاً – 06:00 مساءً',
       socialTitle: 'قنوات التواصل الاجتماعي',
       socialSubtitle: 'اختر المنصة الأنسب للتواصل السريع ومتابعة أحدث مشاريعنا المنفّذة.',
       social: {
         whatsapp: {
           name: 'واتساب',
-          handle: '+966 11 480 2910',
+          handle: '+963 944 123 456',
           desc: 'محادثة مباشرة لطلبات المعاينة وعروض الأسعار',
         },
         facebook: {
@@ -570,12 +595,12 @@ export const UI_COPY: Record<
       radius: 'استدارة الزوايا',
       radiusOptions: { sharp: 'حادة', soft: 'متوسطة', rounded: 'ناعمة' },
       projectsLayout: 'طريقة عرض المشاريع',
-      projectsLayoutOptions: { bento: 'بنتو', grid: 'شبكة', list: 'قائمة' },
+      projectsLayoutOptions: { carousel: 'معرض', bento: 'بنتو', grid: 'شبكة', list: 'قائمة' },
       containerWidth: 'عرض الصفحة',
       containerWidthOptions: { standard: 'قياسي', wide: 'عريض' },
       bgTitle: 'الخلفية ثلاثية الأبعاد (Three.js)',
       bgMode: 'نمط الخلفية',
-      bgModeOptions: { core: 'نواة + شبكة', grid: 'شبكة فقط', minimal: 'هادئة' },
+      bgModeOptions: { grid: 'الشبكة والأبراج', minimal: 'هادئة' },
       bgIntensity: 'كثافة الإضاءة والخطوط',
       motion: 'حركة الخلفية مع التمرير',
       motionOn: 'مفعّلة',
@@ -619,13 +644,30 @@ export const UI_COPY: Record<
       kicker: 'Project Portfolio',
       title: 'Completed Installations With Measurable Results',
       subtitle:
-        'Selected residential, industrial, and solar energy projects. Select any project to inspect full technical specifications.',
+        'Explore our delivered work the way you prefer: interactive showcase slider, asymmetric bento, clean grid, or compact index list with live search and sorting.',
       filters: {
         all: 'All',
         solar: 'Solar Energy',
         industrial: 'Industrial',
         residential: 'Residential',
       },
+      viewModes: {
+        carousel: 'Showcase',
+        bento: 'Bento',
+        grid: 'Grid',
+        list: 'List',
+      },
+      searchPlaceholder: 'Search by title, city, or capacity...',
+      sortLabel: 'Sort:',
+      sortOptions: {
+        featured: 'Featured',
+        newest: 'Newest',
+        oldest: 'Oldest',
+      },
+      emptyTitle: 'No projects match your current filter.',
+      resetFilters: 'Reset Filters',
+      prev: 'Previous',
+      next: 'Next',
       viewDetails: 'Technical Specs',
       close: 'Close',
       capacityLabel: 'Capacity / Scope',
@@ -663,7 +705,7 @@ export const UI_COPY: Record<
         { value: '10 Years', label: 'Workmanship warranty on solar installs' },
       ],
       certTitle: 'Standards & Compliance',
-      certList: ['IEC 60364', 'SBC 401', 'IEEE 1547', 'ISO 9001:2015', 'IP66 Industrial'],
+      certList: ['IEC 60364', 'EN 50110', 'IEEE 1547', 'ISO 9001:2015', 'IP66 Industrial'],
     },
     contact: {
       kicker: 'Contact',
@@ -672,19 +714,19 @@ export const UI_COPY: Record<
         'Reach our engineering team directly via our official contact details or social channels to schedule a site visit and quote.',
       infoTitle: 'Direct Contact Details',
       addressLabel: 'Office',
-      addressValue: 'King Fahd Road, Engineering Business Tower, Floor 4, Riyadh',
+      addressValue: 'Aleppo, Syria',
       phoneLabel: 'Phone',
-      phoneValue: '+966 11 480 2910',
+      phoneValue: '+963 944 123 456',
       emailLabel: 'Email',
-      emailValue: 'engineering@tayar-power.com',
+      emailValue: 'tayar@gmail.com',
       hoursLabel: 'Working Hours',
-      hoursValue: 'Sun – Thu · 08:00 AM – 06:00 PM',
+      hoursValue: 'Sat – Thu · 09:00 AM – 06:00 PM',
       socialTitle: 'Social Media Channels',
       socialSubtitle: 'Choose your preferred channel for quick inquiries and recent project updates.',
       social: {
         whatsapp: {
           name: 'WhatsApp',
-          handle: '+966 11 480 2910',
+          handle: '+963 944 123 456',
           desc: 'Direct chat for site assessments and quotes',
         },
         facebook: {
@@ -728,12 +770,12 @@ export const UI_COPY: Record<
       radius: 'Corner Radius',
       radiusOptions: { sharp: 'Sharp', soft: 'Soft', rounded: 'Rounded' },
       projectsLayout: 'Projects Layout',
-      projectsLayoutOptions: { bento: 'Bento', grid: 'Grid', list: 'List' },
+      projectsLayoutOptions: { carousel: 'Showcase', bento: 'Bento', grid: 'Grid', list: 'List' },
       containerWidth: 'Container Width',
       containerWidthOptions: { standard: 'Standard', wide: 'Wide' },
       bgTitle: '3D Background (Three.js)',
       bgMode: 'Scene Mode',
-      bgModeOptions: { core: 'Core + Grid', grid: 'Grid Only', minimal: 'Minimal' },
+      bgModeOptions: { grid: 'Grid & Towers', minimal: 'Minimal' },
       bgIntensity: 'Intensity & Contrast',
       motion: 'Scroll-Reactive Motion',
       motionOn: 'Enabled',

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Header } from './components/Header';
 import { ProjectModal } from './components/ProjectModal';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
 import {
   AboutSection,
   ContactSection,
@@ -25,9 +26,12 @@ function loadInitialSettings(): UserSettings {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_SETTINGS;
     const parsed = JSON.parse(raw) as Partial<UserSettings>;
+    const rawBg = parsed.bgMode as string | undefined;
+    const bgMode = rawBg === 'minimal' ? 'minimal' : 'grid';
     return {
       ...DEFAULT_SETTINGS,
       ...parsed,
+      bgMode,
     };
   } catch {
     return DEFAULT_SETTINGS;
@@ -40,6 +44,7 @@ export function App() {
   );
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [projectCategory, setProjectCategory] = useState<ProjectCategory>('all');
+  const [modalList, setModalList] = useState<ProjectItem[]>([]);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [contactMessage, setContactMessage] = useState<string>('');
 
@@ -70,6 +75,25 @@ export function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, []);
 
+  const handleOpenProject = useCallback((project: ProjectItem, listContext: ProjectItem[]) => {
+    setModalList(listContext);
+    setActiveProject(project);
+  }, []);
+
+  const handleNavigateModal = useCallback(
+    (direction: 'prev' | 'next') => {
+      if (!activeProject || modalList.length < 2) return;
+      const idx = modalList.findIndex((p) => p.id === activeProject.id);
+      if (idx === -1) return;
+      const nextIdx =
+        direction === 'next'
+          ? (idx + 1) % modalList.length
+          : (idx - 1 + modalList.length) % modalList.length;
+      setActiveProject(modalList[nextIdx]);
+    },
+    [activeProject, modalList]
+  );
+
   const handleRequestSimilar = useCallback(
     (project: ProjectItem) => {
       setActiveProject(null);
@@ -86,17 +110,25 @@ export function App() {
     [settings.lang]
   );
 
+  const currentModalIndex = activeProject
+    ? Math.max(
+        0,
+        modalList.findIndex((p) => p.id === activeProject.id)
+      )
+    : 0;
+
   return (
     <div className="relative min-h-screen overflow-x-clip">
-      {/* Live scroll-reactive 3D WebGL background */}
+      {/* Live scroll-reactive 3D WebGL background world */}
       <ThreeBackground settings={settings} />
 
-      {/* Header */}
+      {/* Header + subtle scroll progress bar */}
       <Header
         lang={settings.lang}
         onToggleLang={handleToggleLang}
         onOpenSettings={() => setSettingsOpen(true)}
       />
+      <ScrollProgressBar />
 
       {/* Main Content */}
       <main className="relative z-10">
@@ -108,9 +140,10 @@ export function App() {
         <ProjectsSection
           lang={settings.lang}
           layout={settings.projectsLayout}
+          onLayoutChange={(layout) => updateSettings({ projectsLayout: layout })}
           category={projectCategory}
           onCategoryChange={setProjectCategory}
-          onOpenProject={setActiveProject}
+          onOpenProject={handleOpenProject}
         />
         <AboutSection lang={settings.lang} />
         <ContactSection
@@ -130,12 +163,15 @@ export function App() {
         onReset={resetSettings}
       />
 
-      {/* Project Technical Specifications Modal */}
+      {/* Project Technical Specifications Modal with Prev/Next navigation */}
       <ProjectModal
         project={activeProject}
         lang={settings.lang}
         onClose={() => setActiveProject(null)}
         onRequestSimilar={handleRequestSimilar}
+        onNavigate={handleNavigateModal}
+        currentIndex={currentModalIndex}
+        totalCount={modalList.length}
       />
     </div>
   );

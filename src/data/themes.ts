@@ -2,9 +2,9 @@ export type ThemeMode = 'dark' | 'light';
 export type Lang = 'ar' | 'en';
 export type DensityOption = 'compact' | 'comfortable' | 'spacious';
 export type RadiusOption = 'sharp' | 'soft' | 'rounded';
-export type ProjectsLayoutOption = 'bento' | 'grid' | 'list';
+export type ProjectsLayoutOption = 'carousel' | 'bento' | 'grid' | 'list';
 export type ContainerWidthOption = 'standard' | 'wide';
-export type BgModeOption = 'core' | 'grid' | 'minimal';
+export type BgModeOption = 'grid' | 'minimal';
 
 export interface ThemePalette {
   id: string;
@@ -46,9 +46,9 @@ export const DEFAULT_SETTINGS: UserSettings = {
   customAccent: null,
   density: 'comfortable',
   radius: 'soft',
-  projectsLayout: 'bento',
+  projectsLayout: 'carousel',
   containerWidth: 'standard',
-  bgMode: 'core',
+  bgMode: 'grid',
   bgIntensity: 0.85,
   motionEnabled: true,
 };
