@@ -63,6 +63,45 @@ export function App() {
     else lastLightPaletteRef.current = pal.id;
 
     applySettingsToDocument(settings);
+
+    const isAr = settings.lang === 'ar';
+    const pageTitle = isAr
+      ? 'تيار | تمديدات كهربائية وطاقة شمسية في حلب وسوريا'
+      : 'Tayar | Electrical Engineering & Solar Systems in Aleppo';
+    const pageDesc = isAr
+      ? 'شركة تيار للهندسة الكهربائية في حلب، سوريا: تمديدات منزلية وصناعية، تجميع لوحات MDB وSMDB، وتركيب أنظمة الطاقة الشمسية وبطاريات الليثيوم. اطلب معاينة وعرض سعر الآن.'
+      : 'Tayar Electrical & Solar in Aleppo, Syria: residential and industrial wiring, MDB/SMDB control panels, and hybrid solar systems with LiFePO4 storage. Request a quote.';
+    const currentUrl = window.location.origin + window.location.pathname;
+
+    document.title = pageTitle;
+
+    const setMeta = (selector: string, attr: 'name' | 'property', key: string, value: string) => {
+      let el = document.querySelector(selector) as HTMLMetaElement | null;
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', value);
+    };
+
+    setMeta('meta[name="description"]', 'name', 'description', pageDesc);
+    setMeta('meta[property="og:title"]', 'property', 'og:title', pageTitle);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', pageDesc);
+    setMeta('meta[property="og:url"]', 'property', 'og:url', currentUrl);
+    setMeta('meta[property="og:locale"]', 'property', 'og:locale', isAr ? 'ar_SY' : 'en_US');
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', pageTitle);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', pageDesc);
+    setMeta('meta[name="theme-color"]', 'name', 'theme-color', pal.bg);
+
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', currentUrl);
+
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
     } catch {
