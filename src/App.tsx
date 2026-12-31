@@ -63,12 +63,8 @@ export function App() {
   const [modalList, setModalList] = useState<ProjectItem[]>([]);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [contactMessage, setContactMessage] = useState<string>('');
-  const [isRequestPage, setIsRequestPage] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.location.hash === '#request' : false
-  );
-  const [projectsCategoryPage, setProjectsCategoryPage] = useState<ProjectCategoryId | null>(() =>
-    typeof window !== 'undefined' ? parseProjectCategoryHash(window.location.hash) : null
-  );
+  const [isRequestPage, setIsRequestPage] = useState<boolean>(false);
+  const [projectsCategoryPage, setProjectsCategoryPage] = useState<ProjectCategoryId | null>(null);
   const [requestPrefill, setRequestPrefill] = useState<ServiceRequestPrefill | null>(null);
   const currentPalette = getPaletteById(settings.paletteId);
   const lastDarkPaletteRef = useRef<string>(
@@ -131,6 +127,12 @@ export function App() {
   }, [settings]);
 
   useEffect(() => {
+    const initialHash = window.location.hash;
+    if (initialHash === '#request' || parseProjectCategoryHash(initialHash) !== null) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
     const syncHash = () => {
       const hash = window.location.hash;
       setIsRequestPage(hash === '#request');
@@ -274,7 +276,6 @@ export function App() {
         themeMode={currentPalette.mode}
         onToggleTheme={handleToggleTheme}
         onToggleLang={handleToggleLang}
-        onOpenSettings={() => setSettingsOpen(true)}
         onOpenRequest={() => handleOpenRequest()}
         onNavigateSection={handleNavigateSection}
       />

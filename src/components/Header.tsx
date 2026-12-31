@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, Moon, SlidersHorizontal, Sun, X } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 import { UI_COPY } from '../data/content';
 import { Lang, ThemeMode } from '../data/themes';
 
@@ -8,7 +8,6 @@ interface HeaderProps {
   themeMode: ThemeMode;
   onToggleTheme: () => void;
   onToggleLang: () => void;
-  onOpenSettings: () => void;
   onOpenRequest: () => void;
   onNavigateSection: (sectionId: string) => void;
 }
@@ -18,7 +17,6 @@ export const Header: React.FC<HeaderProps> = ({
   themeMode,
   onToggleTheme,
   onToggleLang,
-  onOpenSettings,
   onOpenRequest,
   onNavigateSection,
 }) => {
@@ -123,17 +121,6 @@ export const Header: React.FC<HeaderProps> = ({
             aria-label={lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}
           >
             {copy.langSwitch}
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenSettings}
-            className="tayar-btn-secondary inline-flex h-8 w-8 sm:h-9 sm:w-auto items-center justify-center gap-1.5 sm:px-3 text-xs font-medium whitespace-nowrap shrink-0"
-            aria-label={copy.settingsLabel}
-            title={copy.settingsLabel}
-          >
-            <SlidersHorizontal className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">{copy.settingsLabel}</span>
           </button>
 
           <a
