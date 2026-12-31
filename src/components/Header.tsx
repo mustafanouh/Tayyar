@@ -9,6 +9,8 @@ interface HeaderProps {
   onToggleTheme: () => void;
   onToggleLang: () => void;
   onOpenSettings: () => void;
+  onOpenRequest: () => void;
+  onNavigateSection: (sectionId: string) => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -17,6 +19,8 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleTheme,
   onToggleLang,
   onOpenSettings,
+  onOpenRequest,
+  onNavigateSection,
 }) => {
   const copy = UI_COPY[lang];
   const [scrolled, setScrolled] = useState(false);
@@ -31,7 +35,6 @@ export const Header: React.FC<HeaderProps> = ({
 
   const navItems = [
     { href: '#services', label: copy.nav.services },
-    { href: '#projects', label: copy.nav.projects },
     { href: '#about', label: copy.nav.about },
     { href: '#contact', label: copy.nav.contact },
   ];
@@ -48,6 +51,10 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Zone 1: Single clean Brand Wordmark */}
         <a
           href="#hero"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigateSection('hero');
+          }}
           className="inline-flex items-center gap-1.5 sm:gap-2.5 text-base sm:text-lg font-bold tracking-tight whitespace-nowrap shrink-0"
           style={{ color: 'var(--tayar-text)' }}
         >
@@ -66,6 +73,10 @@ export const Header: React.FC<HeaderProps> = ({
             <a
               key={item.href}
               href={item.href}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateSection(item.href.slice(1));
+              }}
               className="tayar-nav-link whitespace-nowrap shrink-0"
             >
               {item.label}
@@ -126,7 +137,11 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
 
           <a
-            href="#contact"
+            href="#request"
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenRequest();
+            }}
             className="tayar-btn-primary hidden sm:inline-flex h-9 items-center justify-center px-4 text-xs font-semibold whitespace-nowrap shrink-0"
           >
             {copy.ctaQuote}
@@ -157,7 +172,11 @@ export const Header: React.FC<HeaderProps> = ({
               <a
                 key={item.href}
                 href={item.href}
-                onClick={() => setMobileOpen(false)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMobileOpen(false);
+                  onNavigateSection(item.href.slice(1));
+                }}
                 className="py-1.5 text-sm font-medium"
                 style={{ color: 'var(--tayar-text)' }}
               >
@@ -165,8 +184,12 @@ export const Header: React.FC<HeaderProps> = ({
               </a>
             ))}
             <a
-              href="#contact"
-              onClick={() => setMobileOpen(false)}
+              href="#request"
+              onClick={(e) => {
+                e.preventDefault();
+                setMobileOpen(false);
+                onOpenRequest();
+              }}
               className="tayar-btn-primary mt-2 inline-flex h-10 items-center justify-center text-sm font-semibold"
             >
               {copy.ctaQuote}

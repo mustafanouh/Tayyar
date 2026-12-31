@@ -1,11 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   ArrowDown,
   ArrowUpLeft,
   ArrowUpRight,
   Check,
-  ChevronLeft,
-  ChevronRight,
   Clock,
   Mail,
   MapPin,
@@ -13,14 +11,12 @@ import {
 } from 'lucide-react';
 import {
   IMAGES,
-  PROJECTS,
-  ProjectItem,
+  ProjectCategory,
   SERVICES,
   UI_COPY,
 } from '../data/content';
-import { Lang, ProjectsLayoutOption } from '../data/themes';
+import { Lang } from '../data/themes';
 import { ImageWithFallback } from './ImageWithFallback';
-import { SchematicCard } from './SchematicCard';
 
 /* -------------------------------------------------------------------------- */
 /*                                Hero Section                                */
@@ -28,9 +24,10 @@ import { SchematicCard } from './SchematicCard';
 
 interface HeroSectionProps {
   lang: Lang;
+  onOpenRequest: () => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({ lang }) => {
+export const HeroSection: React.FC<HeroSectionProps> = ({ lang, onOpenRequest }) => {
   const copy = UI_COPY[lang].hero;
   const isAr = lang === 'ar';
   const ArrowIcon = isAr ? ArrowUpLeft : ArrowUpRight;
@@ -70,14 +67,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang }) => {
 
             <div className="mt-9 flex flex-wrap items-center gap-3.5">
               <a
-                href="#contact"
+                href="#request"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenRequest();
+                }}
                 className="tayar-btn-primary inline-flex h-12 items-center justify-center gap-2 px-6 text-sm font-semibold whitespace-nowrap shrink-0"
               >
                 <span>{copy.primaryCta}</span>
                 <ArrowIcon className="h-4 w-4" />
               </a>
               <a
-                href="#projects"
+                href="#services"
                 className="tayar-btn-secondary inline-flex h-12 items-center justify-center px-6 text-sm font-medium whitespace-nowrap shrink-0"
               >
                 {copy.secondaryCta}
@@ -166,12 +167,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ lang }) => {
 
 interface ServicesSectionProps {
   lang: Lang;
-  onJumpToProjects: () => void;
+  onOpenCategoryProjects: (category: Exclude<ProjectCategory, 'all'>) => void;
 }
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({
   lang,
-  onJumpToProjects,
+  onOpenCategoryProjects,
 }) => {
   const copy = UI_COPY[lang].services;
   const isAr = lang === 'ar';
@@ -270,7 +271,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
                   <div className="mt-7">
                     <button
                       type="button"
-                      onClick={onJumpToProjects}
+                      onClick={() => onOpenCategoryProjects(service.id)}
                       className="inline-flex items-center gap-1.5 text-sm font-semibold transition-opacity hover:opacity-80 whitespace-nowrap shrink-0"
                       style={{ color: 'var(--tayar-accent)' }}
                     >
@@ -289,388 +290,6 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
 };
 
 /* -------------------------------------------------------------------------- */
-/*                       Flexible Projects Showcase Section                   */
-/* -------------------------------------------------------------------------- */
-
-interface ProjectsSectionProps {
-  lang: Lang;
-  layout: ProjectsLayoutOption;
-  onOpenProject: (project: ProjectItem, listContext: ProjectItem[]) => void;
-}
-
-export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
-  lang,
-  layout,
-  onOpenProject,
-}) => {
-  const copy = UI_COPY[lang].projects;
-  const isAr = lang === 'ar';
-  const ArrowIcon = isAr ? ArrowUpLeft : ArrowUpRight;
-
-  const [slideIdx, setSlideIdx] = useState(0);
-
-  const safeSlideIdx = PROJECTS.length > 0 ? slideIdx % PROJECTS.length : 0;
-  const activeSlide = PROJECTS[safeSlideIdx];
-
-  return (
-    <section id="projects" className="tayar-section relative">
-      <div className="tayar-container">
-        {/* Heading */}
-        <div className="mb-10 max-w-2xl">
-          <div
-            className="text-xs sm:text-sm font-semibold"
-            style={{ color: 'var(--tayar-accent)' }}
-          >
-            {copy.kicker}
-          </div>
-          <h2
-            className="tayar-headline mt-2 text-2xl sm:text-4xl font-bold tracking-tight"
-            style={{ color: 'var(--tayar-text)' }}
-          >
-            {copy.title}
-          </h2>
-          <p className="mt-3 text-sm sm:text-base leading-relaxed" style={{ color: 'var(--tayar-text-muted)' }}>
-            {copy.subtitle}
-          </p>
-        </div>
-
-        {layout === 'carousel' && activeSlide ? (
-          /* -------------------- Mode 1: Cinematic Showcase Slider -------------------- */
-          <div className="space-y-4">
-            <div
-              className="tayar-card overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch"
-              style={{ borderColor: 'var(--tayar-border-strong)' }}
-            >
-              <div className="relative lg:col-span-7 min-h-[290px] sm:min-h-[380px] lg:min-h-[440px]">
-                {activeSlide.image ? (
-                  <ImageWithFallback
-                    src={activeSlide.image}
-                    alt={isAr ? activeSlide.titleAr : activeSlide.titleEn}
-                    className="h-full w-full object-cover"
-                    fallbackLabel={isAr ? activeSlide.titleAr : activeSlide.titleEn}
-                  />
-                ) : (
-                  <SchematicCard lang={lang} />
-                )}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-
-                <div className="absolute bottom-4 inset-x-4 flex items-center justify-between gap-3">
-                  <span className="rounded bg-black/65 px-3 py-1.5 text-xs font-roboto tabular-nums text-white border border-white/20">
-                    {String(safeSlideIdx + 1).padStart(2, '0')} /{' '}
-                    {String(PROJECTS.length).padStart(2, '0')}
-                  </span>
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setSlideIdx((prev) => (prev - 1 + PROJECTS.length) % PROJECTS.length)
-                      }
-                      aria-label={copy.prev}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-white border border-white/25 hover:bg-black transition-colors"
-                    >
-                      {isAr ? (
-                        <ChevronRight className="h-4 w-4" />
-                      ) : (
-                        <ChevronLeft className="h-4 w-4" />
-                      )}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSlideIdx((prev) => (prev + 1) % PROJECTS.length)}
-                      aria-label={copy.next}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/70 text-white border border-white/25 hover:bg-black transition-colors"
-                    >
-                      {isAr ? (
-                        <ChevronLeft className="h-4 w-4" />
-                      ) : (
-                        <ChevronRight className="h-4 w-4" />
-                      )}
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <div className="lg:col-span-5 flex flex-col justify-between p-6 sm:p-8 lg:p-10">
-                <div>
-                  <div
-                    className="flex flex-wrap items-center gap-2 text-xs font-medium"
-                    style={{ color: 'var(--tayar-text-muted)' }}
-                  >
-                    <span style={{ color: 'var(--tayar-accent)' }}>
-                      {copy.filters[activeSlide.category]}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-roboto tabular-nums">{activeSlide.year}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{isAr ? activeSlide.locationAr : activeSlide.locationEn}</span>
-                  </div>
-
-                  <h3 className="mt-3 text-xl sm:text-3xl font-bold tracking-tight tayar-headline">
-                    {isAr ? activeSlide.titleAr : activeSlide.titleEn}
-                  </h3>
-
-                  <p
-                    className="mt-4 text-sm sm:text-base leading-relaxed"
-                    style={{ color: 'var(--tayar-text-muted)' }}
-                  >
-                    {isAr ? activeSlide.summaryAr : activeSlide.summaryEn}
-                  </p>
-
-                  <div
-                    className="mt-6 grid grid-cols-2 gap-4 border-t pt-5"
-                    style={{ borderColor: 'var(--tayar-border)' }}
-                  >
-                    <div>
-                      <div className="text-xs" style={{ color: 'var(--tayar-text-muted)' }}>
-                        {copy.capacityLabel}
-                      </div>
-                      <div
-                        className="mt-1 font-roboto tabular-nums text-base font-bold"
-                        style={{ color: 'var(--tayar-accent)' }}
-                      >
-                        {isAr ? activeSlide.capacityAr : activeSlide.capacityEn}
-                      </div>
-                    </div>
-                    <div>
-                      <div className="text-xs" style={{ color: 'var(--tayar-text-muted)' }}>
-                        {copy.durationLabel}
-                      </div>
-                      <div className="mt-1 tabular-nums text-base font-bold">
-                        {isAr ? activeSlide.durationAr : activeSlide.durationEn}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-7">
-                  <button
-                    type="button"
-                    onClick={() => onOpenProject(activeSlide, PROJECTS)}
-                    className="tayar-btn-primary inline-flex h-11 items-center gap-2 px-6 text-sm font-semibold whitespace-nowrap shrink-0"
-                  >
-                    <span>{copy.viewDetails}</span>
-                    <ArrowIcon className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Thumbnail Strip Selector */}
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-              {PROJECTS.map((item, idx) => {
-                const active = idx === safeSlideIdx;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setSlideIdx(idx)}
-                    className="group overflow-hidden border text-start transition-colors"
-                    style={{
-                      borderRadius: 'var(--tayar-radius-btn)',
-                      backgroundColor: 'var(--tayar-surface-solid)',
-                      borderColor: active ? 'var(--tayar-accent)' : 'var(--tayar-border)',
-                      boxShadow: active ? '0 0 0 1px var(--tayar-accent)' : 'none',
-                    }}
-                  >
-                    <div className="aspect-[16/10] w-full overflow-hidden">
-                      {item.image ? (
-                        <ImageWithFallback
-                          src={item.image}
-                          alt={isAr ? item.titleAr : item.titleEn}
-                          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
-                      ) : (
-                        <div
-                          className="flex h-full w-full items-center justify-center text-[11px] font-roboto font-semibold"
-                          style={{
-                            backgroundColor: 'var(--tayar-surface-elevated)',
-                            color: 'var(--tayar-accent)',
-                          }}
-                        >
-                          16U · 3P
-                        </div>
-                      )}
-                    </div>
-                    <div className="p-2.5">
-                      <div className="truncate text-xs font-semibold">
-                        {isAr ? item.titleAr : item.titleEn}
-                      </div>
-                      <div
-                        className="mt-0.5 text-[11px] font-roboto tabular-nums truncate"
-                        style={{ color: active ? 'var(--tayar-accent)' : 'var(--tayar-text-muted)' }}
-                      >
-                        {isAr ? item.capacityAr : item.capacityEn}
-                      </div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ) : layout === 'list' ? (
-          /* -------------------- Mode 2: Structured Index List -------------------- */
-          <div
-            className="tayar-card divide-y overflow-hidden"
-            style={{ borderColor: 'var(--tayar-border)' }}
-          >
-            {PROJECTS.map((project) => (
-              <button
-                key={project.id}
-                type="button"
-                onClick={() => onOpenProject(project, PROJECTS)}
-                className="group flex w-full flex-col gap-4 p-5 text-start transition-colors hover:bg-[var(--tayar-surface-elevated)] sm:flex-row sm:items-center sm:justify-between sm:p-6"
-              >
-                <div className="flex items-center gap-4 min-w-0">
-                  <div
-                    className="h-16 w-24 shrink-0 overflow-hidden border"
-                    style={{
-                      borderRadius: 'var(--tayar-radius-btn)',
-                      borderColor: 'var(--tayar-border)',
-                    }}
-                  >
-                    {project.image ? (
-                      <ImageWithFallback
-                        src={project.image}
-                        alt={isAr ? project.titleAr : project.titleEn}
-                        className="h-full w-full object-cover"
-                      />
-                    ) : (
-                      <div
-                        className="flex h-full w-full items-center justify-center text-[10px] font-roboto"
-                        style={{
-                          backgroundColor: 'var(--tayar-surface-elevated)',
-                          color: 'var(--tayar-accent)',
-                        }}
-                      >
-                        16U · 3P
-                      </div>
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <div
-                      className="flex flex-wrap items-center gap-2 text-xs"
-                      style={{ color: 'var(--tayar-text-muted)' }}
-                    >
-                      <span style={{ color: 'var(--tayar-accent)' }}>
-                        {copy.filters[project.category]}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span className="font-roboto tabular-nums">{project.year}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{isAr ? project.locationAr : project.locationEn}</span>
-                    </div>
-                    <h3 className="mt-1 truncate text-base sm:text-lg font-bold">
-                      {isAr ? project.titleAr : project.titleEn}
-                    </h3>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between gap-6 sm:justify-end shrink-0">
-                  <div className="text-start sm:text-end">
-                    <div
-                      className="font-roboto tabular-nums text-sm font-semibold"
-                      style={{ color: 'var(--tayar-accent)' }}
-                    >
-                      {isAr ? project.capacityAr : project.capacityEn}
-                    </div>
-                    <div className="text-xs" style={{ color: 'var(--tayar-text-muted)' }}>
-                      {isAr ? project.durationAr : project.durationEn}
-                    </div>
-                  </div>
-                  <ArrowIcon
-                    className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                    style={{ color: 'var(--tayar-accent)' }}
-                  />
-                </div>
-              </button>
-            ))}
-          </div>
-        ) : (
-          /* -------------------- Modes 3 & 4: Bento (Default) / Balanced Grid -------------------- */
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {PROJECTS.map((project, index) => {
-              const isWideBento = layout === 'bento' && index === 0;
-              return (
-                <button
-                  key={project.id}
-                  type="button"
-                  onClick={() => onOpenProject(project, PROJECTS)}
-                  className={`tayar-card tayar-card-interactive group flex flex-col overflow-hidden text-start ${
-                    isWideBento ? 'md:col-span-2 lg:col-span-2' : ''
-                  }`}
-                >
-                  <div
-                    className={`relative w-full overflow-hidden ${
-                      isWideBento ? 'aspect-[16/9] lg:aspect-[21/10]' : 'aspect-[4/3]'
-                    }`}
-                  >
-                    {project.image ? (
-                      <ImageWithFallback
-                        src={project.image}
-                        alt={isAr ? project.titleAr : project.titleEn}
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                        fallbackLabel={isAr ? project.titleAr : project.titleEn}
-                      />
-                    ) : (
-                      <SchematicCard lang={lang} />
-                    )}
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-                  </div>
-
-                  <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-                    <div>
-                      <div
-                        className="flex flex-wrap items-center gap-2 text-xs font-medium"
-                        style={{ color: 'var(--tayar-text-muted)' }}
-                      >
-                        <span style={{ color: 'var(--tayar-accent)' }}>
-                          {copy.filters[project.category]}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="font-roboto tabular-nums">{project.year}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{isAr ? project.locationAr : project.locationEn}</span>
-                      </div>
-
-                      <h3 className="mt-2 text-lg font-bold tracking-tight leading-snug">
-                        {isAr ? project.titleAr : project.titleEn}
-                      </h3>
-                      <p
-                        className="mt-2 text-sm leading-relaxed line-clamp-2"
-                        style={{ color: 'var(--tayar-text-muted)' }}
-                      >
-                        {isAr ? project.outcomeAr : project.outcomeEn}
-                      </p>
-                    </div>
-
-                    <div
-                      className="mt-5 flex items-center justify-between border-t pt-4 text-xs"
-                      style={{ borderColor: 'var(--tayar-border)' }}
-                    >
-                      <span className="font-roboto tabular-nums font-semibold">
-                        {isAr ? project.capacityAr : project.capacityEn}
-                      </span>
-                      <span
-                        className="inline-flex items-center gap-1 font-semibold"
-                        style={{ color: 'var(--tayar-accent)' }}
-                      >
-                        <span>{copy.viewDetails}</span>
-                        <ArrowIcon className="h-3.5 w-3.5" />
-                      </span>
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        )}
-      </div>
-    </section>
-  );
-};
-
-/* -------------------------------------------------------------------------- */
 /*                                About Section                               */
 /* -------------------------------------------------------------------------- */
 
@@ -680,96 +299,63 @@ interface AboutSectionProps {
 
 export const AboutSection: React.FC<AboutSectionProps> = ({ lang }) => {
   const copy = UI_COPY[lang].about;
-  const isAr = lang === 'ar';
 
   return (
     <section id="about" className="tayar-section relative">
       <div className="tayar-container">
-        <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-5 flex">
+        <div className="tayar-card flex flex-col justify-between p-6 sm:p-8 lg:p-10">
+          <div>
             <div
-              className="tayar-card relative w-full overflow-hidden min-h-[300px] lg:h-full"
-              style={{ borderColor: 'var(--tayar-border-strong)' }}
+              className="text-xs sm:text-sm font-semibold"
+              style={{ color: 'var(--tayar-accent)' }}
             >
-              <ImageWithFallback
-                src={IMAGES.team}
-                alt={isAr ? 'فريق مهندسي شركة تيار' : 'Tayar electrical engineering team'}
-                className="h-full w-full object-cover object-top"
-                fallbackLabel={UI_COPY[lang].brand}
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-              <div className="absolute bottom-5 inset-x-5 text-white">
-                <div className="text-xs font-medium text-white/80">
-                  {copy.certTitle}
+              {copy.kicker}
+            </div>
+            <h2 className="tayar-headline mt-2 text-2xl sm:text-3xl font-bold tracking-tight">
+              {copy.title}
+            </h2>
+            <p
+              className="mt-4 max-w-[70ch] text-sm sm:text-base leading-relaxed"
+              style={{ color: 'var(--tayar-text-muted)' }}
+            >
+              {copy.p1}
+            </p>
+            <p
+              className="mt-3 max-w-[70ch] text-sm sm:text-base leading-relaxed"
+              style={{ color: 'var(--tayar-text-muted)' }}
+            >
+              {copy.p2}
+            </p>
+
+            <div
+              className="mt-8 grid grid-cols-1 gap-6 border-t pt-6 sm:grid-cols-3"
+              style={{ borderColor: 'var(--tayar-border)' }}
+            >
+              {copy.principles.map((pr) => (
+                <div key={pr.num}>
+                  <div
+                    className="font-roboto tabular-nums text-xs font-bold"
+                    style={{ color: 'var(--tayar-accent)' }}
+                  >
+                    {pr.num}.
+                  </div>
+                  <h3 className="mt-1.5 text-sm font-bold">{pr.title}</h3>
+                  <p
+                    className="mt-1.5 text-xs sm:text-sm leading-relaxed"
+                    style={{ color: 'var(--tayar-text-muted)' }}
+                  >
+                    {pr.body}
+                  </p>
                 </div>
-                <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-roboto text-white/95">
-                  {copy.certList.map((cert, i) => (
-                    <React.Fragment key={cert}>
-                      <span>{cert}</span>
-                      {i < copy.certList.length - 1 && (
-                        <span className="text-white/45" aria-hidden="true">
-                          ·
-                        </span>
-                      )}
-                    </React.Fragment>
-                  ))}
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 
-          <div className="tayar-card flex flex-col justify-between p-6 sm:p-8 lg:col-span-7 lg:p-10">
-            <div>
-              <div
-                className="text-xs sm:text-sm font-semibold"
-                style={{ color: 'var(--tayar-accent)' }}
-              >
-                {copy.kicker}
-              </div>
-              <h2 className="tayar-headline mt-2 text-2xl sm:text-3xl font-bold tracking-tight">
-                {copy.title}
-              </h2>
-              <p
-                className="mt-4 max-w-[65ch] text-sm sm:text-base leading-relaxed"
-                style={{ color: 'var(--tayar-text-muted)' }}
-              >
-                {copy.p1}
-              </p>
-              <p
-                className="mt-3 max-w-[65ch] text-sm sm:text-base leading-relaxed"
-                style={{ color: 'var(--tayar-text-muted)' }}
-              >
-                {copy.p2}
-              </p>
-
-              <div
-                className="mt-8 grid grid-cols-1 gap-6 border-t pt-6 sm:grid-cols-3"
-                style={{ borderColor: 'var(--tayar-border)' }}
-              >
-                {copy.principles.map((pr) => (
-                  <div key={pr.num}>
-                    <div
-                      className="font-roboto tabular-nums text-xs font-bold"
-                      style={{ color: 'var(--tayar-accent)' }}
-                    >
-                      {pr.num}.
-                    </div>
-                    <h3 className="mt-1.5 text-sm font-bold">{pr.title}</h3>
-                    <p
-                      className="mt-1.5 text-xs sm:text-sm leading-relaxed"
-                      style={{ color: 'var(--tayar-text-muted)' }}
-                    >
-                      {pr.body}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div
-              className="mt-8 grid grid-cols-1 gap-4 border-t pt-6 sm:grid-cols-2"
-              style={{ borderColor: 'var(--tayar-border)' }}
-            >
+          <div
+            className="mt-8 grid grid-cols-1 gap-6 border-t pt-6 sm:grid-cols-2 lg:grid-cols-12 lg:items-end"
+            style={{ borderColor: 'var(--tayar-border)' }}
+          >
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:col-span-2 lg:col-span-7">
               {copy.metrics.map((m) => (
                 <div key={m.label}>
                   <div
@@ -783,6 +369,27 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ lang }) => {
                   </div>
                 </div>
               ))}
+            </div>
+
+            <div className="sm:col-span-2 lg:col-span-5 lg:text-end">
+              <div className="text-xs font-medium" style={{ color: 'var(--tayar-text-muted)' }}>
+                {copy.certTitle}
+              </div>
+              <div
+                className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-roboto lg:justify-end"
+                style={{ color: 'var(--tayar-text)' }}
+              >
+                {copy.certList.map((cert, i) => (
+                  <React.Fragment key={cert}>
+                    <span>{cert}</span>
+                    {i < copy.certList.length - 1 && (
+                      <span style={{ color: 'var(--tayar-border-strong)' }} aria-hidden="true">
+                        ·
+                      </span>
+                    )}
+                  </React.Fragment>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -809,11 +416,6 @@ const SocialIcons = {
   facebook: () => (
     <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
       <path d="M13.5 22v-8.2h2.76l.41-3.2H13.5V8.55c0-.93.26-1.56 1.59-1.56h1.7V4.12a22.8 22.8 0 0 0-2.48-.13c-2.46 0-4.14 1.5-4.14 4.26v2.35H7.38v3.2h2.79V22h3.33Z" />
-    </svg>
-  ),
-  x: () => (
-    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z" />
     </svg>
   ),
   instagram: () => (
@@ -848,21 +450,14 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
     },
     {
       key: 'facebook' as const,
-      href: 'https://facebook.com',
+      href: 'https://www.facebook.com/share/1EcwLN9RKe/',
       brandColor: '#1877F2',
       icon: SocialIcons.facebook,
       data: copy.social.facebook,
     },
     {
-      key: 'x' as const,
-      href: 'https://x.com',
-      brandColor: 'var(--tayar-text)',
-      icon: SocialIcons.x,
-      data: copy.social.x,
-    },
-    {
       key: 'instagram' as const,
-      href: 'https://instagram.com',
+      href: 'https://www.instagram.com/tay_ar11?utm_source=qr&cnvx=bHlub2NtZ3M4eTFh',
       brandColor: '#E1306C',
       icon: SocialIcons.instagram,
       data: copy.social.instagram,
@@ -977,7 +572,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col justify-between border p-5 transition-colors hover:border-[var(--tayar-accent)]"
+                  className={`group flex flex-col justify-between border p-5 transition-colors hover:border-[var(--tayar-accent)] ${
+                    key === 'whatsapp' ? 'sm:col-span-2' : ''
+                  }`}
                   style={{
                     borderRadius: 'var(--tayar-radius-btn)',
                     borderColor: 'var(--tayar-border)',
@@ -1079,11 +676,6 @@ export const Footer: React.FC<FooterProps> = ({ lang }) => {
               <li>
                 <a href="#services" className="hover:text-[var(--tayar-text)] transition-colors">
                   {copy.nav.services}
-                </a>
-              </li>
-              <li>
-                <a href="#projects" className="hover:text-[var(--tayar-text)] transition-colors">
-                  {copy.nav.projects}
                 </a>
               </li>
               <li>

@@ -809,7 +809,6 @@ export const UI_COPY: Record<
       social: {
         whatsapp: { name: string; handle: string; desc: string };
         facebook: { name: string; handle: string; desc: string };
-        x: { name: string; handle: string; desc: string };
         instagram: { name: string; handle: string; desc: string };
       };
     };
@@ -848,6 +847,80 @@ export const UI_COPY: Record<
       motionOn: string;
       motionOff: string;
     };
+    serviceRequest: {
+      backHome: string;
+      pageTitle: string;
+      stepCounter: string;
+      stepTitles: { s1: string; s2: string; s3: string; s4: string };
+      serviceLabel: string;
+      services: {
+        residential: string;
+        industrial: string;
+        solar: string;
+        maintenance: string;
+      };
+      descriptionLabel: string;
+      descriptionPlaceholder: string;
+      presets: Array<{
+        label: string;
+        service: 'residential' | 'industrial' | 'solar' | 'maintenance';
+        text: string;
+      }>;
+      timings: {
+        asap: string;
+        today: string;
+        tomorrow: string;
+        this_week: string;
+        custom: string;
+      };
+      customDateLabel: string;
+      timeSlotLabel: string;
+      timeSlots: { morning: string; afternoon: string; evening: string };
+      cityLabel: string;
+      cities: { aleppo: string; aleppo_countryside: string; other: string };
+      customCityPlaceholder: string;
+      districtLabel: string;
+      districtPlaceholder: string;
+      gpsLabel: string;
+      optionalTag: string;
+      gpsButton: string;
+      gpsLocating: string;
+      gpsAccuracy: string;
+      gpsOpenMap: string;
+      gpsClear: string;
+      gpsUnsupported: string;
+      gpsDenied: string;
+      gpsError: string;
+      gpsManualPlaceholder: string;
+      nameLabel: string;
+      namePlaceholder: string;
+      noteLabel: string;
+      notePlaceholder: string;
+      continueBtn: string;
+      backBtn: string;
+      reviewBtn: string;
+      editBtn: string;
+      sendWhatsappBtn: string;
+      copyBtn: string;
+      copiedBtn: string;
+      privacyNote: string;
+      summary: {
+        service: string;
+        description: string;
+        timing: string;
+        location: string;
+        gps: string;
+        name: string;
+        note: string;
+      };
+      validation: {
+        description: string;
+        date: string;
+        city: string;
+        district: string;
+        name: string;
+      };
+    };
   }
 > = {
   ar: {
@@ -858,7 +931,7 @@ export const UI_COPY: Record<
       about: 'من نحن',
       contact: 'تواصل معنا',
     },
-    ctaQuote: 'اطلب عرض سعر',
+    ctaQuote: 'اطلب الخدمة الآن',
     langSwitch: 'EN',
     settingsLabel: 'الإعدادات',
     hero: {
@@ -866,8 +939,8 @@ export const UI_COPY: Record<
       title: 'شبكات كهرباء دقيقة وطاقة شمسية تدوم لعقود',
       subtitle:
         'ننفّذ التمديدات الكهربائية المنزلية والصناعية ونبني محطات الطاقة الشمسية بمعايير هندسية صارمة واختبارات سلامة موثّقة لكل دائرة كهربائية.',
-      primaryCta: 'اطلب دراسة وعرض سعر',
-      secondaryCta: 'استعرض مشاريعنا',
+      primaryCta: 'اطلب الخدمة الآن',
+      secondaryCta: 'استعرض خدماتنا',
       scrollHint: 'مرّر للأسفل لاستكشاف الأعمال',
       stats: [
         { value: '+340', label: 'مشروع سكني وصناعي منفّذ' },
@@ -959,9 +1032,9 @@ export const UI_COPY: Record<
       addressLabel: 'العنوان',
       addressValue: 'سوريا، حلب',
       phoneLabel: 'الهاتف',
-      phoneValue: '+963 944 123 456',
+      phoneValue: '+963 943 123 813',
       emailLabel: 'البريد الإلكتروني',
-      emailValue: 'tayar@gmail.com',
+      emailValue: 'tayars.sy@gmail.com',
       hoursLabel: 'ساعات العمل',
       hoursValue: 'السبت – الخميس · 09:00 صباحاً – 06:00 مساءً',
       socialTitle: 'قنوات التواصل الاجتماعي',
@@ -969,7 +1042,7 @@ export const UI_COPY: Record<
       social: {
         whatsapp: {
           name: 'واتساب',
-          handle: '+963 944 123 456',
+          handle: '+963 943 123 813',
           desc: 'محادثة مباشرة لطلبات المعاينة وعروض الأسعار',
         },
         facebook: {
@@ -977,14 +1050,9 @@ export const UI_COPY: Record<
           handle: '@tayar.power',
           desc: 'أخبار المشاريع والتقارير الفنية المصوّرة',
         },
-        x: {
-          name: 'X',
-          handle: '@tayar_power',
-          desc: 'تحديثات سريعة ونصائح هندسية في الطاقة الشمسية',
-        },
         instagram: {
           name: 'إنستغرام',
-          handle: '@tayar.power',
+          handle: '@tay_ar11',
           desc: 'توثيق يومي لأعمال التمديدات ولوحات التوزيع',
         },
       },
@@ -1024,6 +1092,122 @@ export const UI_COPY: Record<
       motionOn: 'مفعّلة',
       motionOff: 'متوقفة',
     },
+    serviceRequest: {
+      backHome: 'العودة إلى الصفحة الرئيسية',
+      pageTitle: 'طلب خدمة جديد',
+      stepCounter: 'الخطوة {current} من {total}',
+      stepTitles: {
+        s1: 'ما الذي تحتاجه؟',
+        s2: 'متى تفضّل تنفيذ الخدمة؟',
+        s3: 'الموقع والتواصل',
+        s4: 'راجع طلبك',
+      },
+      serviceLabel: 'نوع الخدمة',
+      services: {
+        residential: 'تمديدات منزلية',
+        industrial: 'تمديدات صناعية',
+        solar: 'طاقة شمسية',
+        maintenance: 'أعطال وصيانة',
+      },
+      descriptionLabel: 'وصف الطلب',
+      descriptionPlaceholder:
+        'مثال: انقطعت الكهرباء عن جزء من المنزل وأحتاج كهربائياً لفحص العطل.',
+      presets: [
+        {
+          label: 'عطل كهرباء طارئ',
+          service: 'maintenance',
+          text: 'انقطعت الكهرباء عن جزء من المنزل وأحتاج كهربائياً لفحص العطل وإصلاحه.',
+        },
+        {
+          label: 'تأسيس شقة أو فيلا',
+          service: 'residential',
+          text: 'أحتاج تنفيذ تمديدات كهربائية كاملة وتوزيع لوحة قواطع لمنزل أو شقة.',
+        },
+        {
+          label: 'تركيب طاقة شمسية',
+          service: 'solar',
+          text: 'أرغب بدراسة وتركيب منظومة طاقة شمسية متكاملة مع عاكس وبطاريات.',
+        },
+        {
+          label: 'لوحة قواطع وتوزيع',
+          service: 'industrial',
+          text: 'أحتاج تجميع أو تأهيل لوحة توزيع قواطع وحماية للمنشأة أو المعمل.',
+        },
+        {
+          label: 'صيانة عاكس أو بطارية',
+          service: 'solar',
+          text: 'أواجه مشكلة في عاكس الطاقة الشمسية أو البطاريات وأحتاج فحصاً فنياً.',
+        },
+        {
+          label: 'إنارة داخلية ومخفية',
+          service: 'residential',
+          text: 'أرغب بتركيب إنارة مخفية وسبوتات LED وتوزيع دوائر الإضاءة.',
+        },
+      ],
+      timings: {
+        asap: 'في أقرب وقت',
+        today: 'اليوم',
+        tomorrow: 'غداً',
+        this_week: 'خلال هذا الأسبوع',
+        custom: 'تحديد تاريخ معين',
+      },
+      customDateLabel: 'اختر التاريخ',
+      timeSlotLabel: 'الفترة المفضلة',
+      timeSlots: {
+        morning: 'صباحاً',
+        afternoon: 'ظهراً',
+        evening: 'مساءً',
+      },
+      cityLabel: 'المدينة',
+      cities: {
+        aleppo: 'حلب',
+        aleppo_countryside: 'ريف حلب',
+        other: 'مدينة أخرى',
+      },
+      customCityPlaceholder: 'اكتب اسم المدينة',
+      districtLabel: 'المنطقة أو الحي',
+      districtPlaceholder: 'مثال: الفرقان، حلب الجديدة، الشهباء...',
+      gpsLabel: 'تحديد الموقع عبر GPS',
+      optionalTag: 'اختياري',
+      gpsButton: 'تحديد موقعي الحالي (GPS)',
+      gpsLocating: 'جاري تحديد موقعك...',
+      gpsAccuracy: 'دقة التحديد التقريبية: ±{m} م',
+      gpsOpenMap: 'عرض على الخريطة',
+      gpsClear: 'إزالة',
+      gpsUnsupported: 'المتصفح الحالي لا يدعم تحديد الموقع تلقائياً. يمكنك لصق رابط خرائط قوقل بالأسفل.',
+      gpsDenied: 'تم رفض إذن الموقع. يمكنك السماح به من إعدادات المتصفح أو لصق رابط الخريطة بالأسفل.',
+      gpsError: 'تعذر تحديد الموقع حالياً. يرجى المحاولة مرة أخرى أو لصق رابط الخريطة بالأسفل.',
+      gpsManualPlaceholder: 'أو الصق رابط الموقع من خرائط Google (اختياري)',
+      nameLabel: 'الاسم',
+      namePlaceholder: 'الاسم الكامل',
+      noteLabel: 'ملاحظة لمقدم الخدمة',
+      notePlaceholder: 'طابق مرتفع، مصعد، موقف، موعد اتصال...',
+      continueBtn: 'متابعة',
+      backBtn: 'رجوع',
+      reviewBtn: 'مراجعة الطلب',
+      editBtn: 'تعديل',
+      sendWhatsappBtn: 'إرسال عبر واتساب',
+      copyBtn: 'نسخ نص الرسالة',
+      copiedBtn: 'تم نسخ نص الرسالة',
+      privacyNote:
+        'لا يُحفظ طلبك في الموقع. عند الضغط يُفتح واتساب برسالة جاهزة ومنسّقة إلى فريق تيار، وتستطيع إرفاق صور للموقع أو المشكلة في المحادثة نفسها.',
+      summary: {
+        service: 'الخدمة',
+        description: 'الوصف',
+        timing: 'الموعد',
+        location: 'الموقع',
+        gps: 'موقع GPS',
+        name: 'الاسم',
+        note: 'ملاحظة',
+      },
+      validation: {
+        description: 'يرجى كتابة وصف مختصر للخدمة المطلوبة أو اختيار أحد الخيارات السريعة.',
+        date: 'يرجى اختيار التاريخ المطلوب.',
+        city: 'يرجى إدخال اسم المدينة.',
+        district: 'يرجى إدخال المنطقة أو الحي.',
+        name: 'يرجى إدخال اسمك الكامل.',
+      },
+    },
   },
   en: {
     brand: 'Tayar',
@@ -1033,7 +1217,7 @@ export const UI_COPY: Record<
       about: 'About',
       contact: 'Contact',
     },
-    ctaQuote: 'Request Quote',
+    ctaQuote: 'Request Service Now',
     langSwitch: 'عربي',
     settingsLabel: 'Settings',
     hero: {
@@ -1041,8 +1225,8 @@ export const UI_COPY: Record<
       title: 'Precision Electrical Grids & Solar Power Built to Last',
       subtitle:
         'We execute residential and industrial electrical installations and engineer commercial solar plants with rigorous load calculations, certified hardware, and documented safety testing.',
-      primaryCta: 'Request Site Assessment',
-      secondaryCta: 'Explore Projects',
+      primaryCta: 'Request Service Now',
+      secondaryCta: 'Explore Services',
       scrollHint: 'Scroll to explore our work',
       stats: [
         { value: '340+', label: 'Delivered residential & industrial sites' },
@@ -1134,9 +1318,9 @@ export const UI_COPY: Record<
       addressLabel: 'Office',
       addressValue: 'Aleppo, Syria',
       phoneLabel: 'Phone',
-      phoneValue: '+963 944 123 456',
+      phoneValue: '+963 943 123 813',
       emailLabel: 'Email',
-      emailValue: 'tayar@gmail.com',
+      emailValue: 'tayars.sy@gmail.com',
       hoursLabel: 'Working Hours',
       hoursValue: 'Sat – Thu · 09:00 AM – 06:00 PM',
       socialTitle: 'Social Media Channels',
@@ -1144,7 +1328,7 @@ export const UI_COPY: Record<
       social: {
         whatsapp: {
           name: 'WhatsApp',
-          handle: '+963 944 123 456',
+          handle: '+963 943 123 813',
           desc: 'Direct chat for site assessments and quotes',
         },
         facebook: {
@@ -1152,14 +1336,9 @@ export const UI_COPY: Record<
           handle: '@tayar.power',
           desc: 'Project highlights and engineering updates',
         },
-        x: {
-          name: 'X',
-          handle: '@tayar_power',
-          desc: 'Quick updates and solar efficiency insights',
-        },
         instagram: {
           name: 'Instagram',
-          handle: '@tayar.power',
+          handle: '@tay_ar11',
           desc: 'Daily wiring, switchgear, and solar site photos',
         },
       },
@@ -1198,6 +1377,122 @@ export const UI_COPY: Record<
       motion: 'Scroll-Reactive Motion',
       motionOn: 'Enabled',
       motionOff: 'Paused',
+    },
+    serviceRequest: {
+      backHome: 'Back to Home',
+      pageTitle: 'New Service Request',
+      stepCounter: 'Step {current} of {total}',
+      stepTitles: {
+        s1: 'What do you need?',
+        s2: 'When would you like service?',
+        s3: 'Location & Contact',
+        s4: 'Review Your Request',
+      },
+      serviceLabel: 'Service Type',
+      services: {
+        residential: 'Residential Wiring',
+        industrial: 'Industrial Electrical',
+        solar: 'Solar Energy',
+        maintenance: 'Faults & Maintenance',
+      },
+      descriptionLabel: 'Request Description',
+      descriptionPlaceholder:
+        'Example: Power is out in part of the house and I need an electrician to inspect the fault.',
+      presets: [
+        {
+          label: 'Urgent Electrical Fault',
+          service: 'maintenance',
+          text: 'Power is out in part of the property and I need an electrician to diagnose and repair the fault.',
+        },
+        {
+          label: 'Home / Villa Wiring',
+          service: 'residential',
+          text: 'I need full electrical wiring and distribution panel setup for a house or apartment.',
+        },
+        {
+          label: 'Solar System Install',
+          service: 'solar',
+          text: 'I would like a site assessment and complete solar system installation with inverter and batteries.',
+        },
+        {
+          label: 'Breaker / MDB Panel',
+          service: 'industrial',
+          text: 'I need assembly or modernization of a breaker/MDB distribution panel for a facility.',
+        },
+        {
+          label: 'Inverter / Battery Service',
+          service: 'solar',
+          text: 'I have an issue with a solar inverter or battery bank and need technical inspection.',
+        },
+        {
+          label: 'Interior & LED Lighting',
+          service: 'residential',
+          text: 'I want to install recessed LED lighting, indirect strips, and separate lighting circuits.',
+        },
+      ],
+      timings: {
+        asap: 'As soon as possible',
+        today: 'Today',
+        tomorrow: 'Tomorrow',
+        this_week: 'This week',
+        custom: 'Pick a specific date',
+      },
+      customDateLabel: 'Select Date',
+      timeSlotLabel: 'Preferred Time',
+      timeSlots: {
+        morning: 'Morning',
+        afternoon: 'Afternoon',
+        evening: 'Evening',
+      },
+      cityLabel: 'City',
+      cities: {
+        aleppo: 'Aleppo',
+        aleppo_countryside: 'Aleppo Countryside',
+        other: 'Other city',
+      },
+      customCityPlaceholder: 'Enter city name',
+      districtLabel: 'District or Neighborhood',
+      districtPlaceholder: 'Example: Al-Furqan, New Aleppo, Al-Shahba...',
+      gpsLabel: 'Pin Location via GPS',
+      optionalTag: 'Optional',
+      gpsButton: 'Use My Current Location (GPS)',
+      gpsLocating: 'Detecting location...',
+      gpsAccuracy: 'Estimated accuracy: ±{m} m',
+      gpsOpenMap: 'Open on Map',
+      gpsClear: 'Remove',
+      gpsUnsupported: 'Your browser does not support automatic GPS detection. You can paste a Google Maps link below.',
+      gpsDenied: 'Location permission was denied. Enable it in browser settings or paste a map link below.',
+      gpsError: 'Unable to capture GPS coordinates right now. Please try again or paste a map link below.',
+      gpsManualPlaceholder: 'Or paste a Google Maps link (optional)',
+      nameLabel: 'Full Name',
+      namePlaceholder: 'Your name',
+      noteLabel: 'Note for the engineer',
+      notePlaceholder: 'High floor, elevator, parking, best time to call...',
+      continueBtn: 'Continue',
+      backBtn: 'Back',
+      reviewBtn: 'Review Request',
+      editBtn: 'Edit',
+      sendWhatsappBtn: 'Send via WhatsApp',
+      copyBtn: 'Copy message text',
+      copiedBtn: 'Message copied to clipboard',
+      privacyNote:
+        'Your request is not saved on this website. Tapping the button opens WhatsApp with a cleanly formatted message to the tayar team, where you can also attach photos of the site or issue.',
+      summary: {
+        service: 'Service',
+        description: 'Description',
+        timing: 'Timing',
+        location: 'Location',
+        gps: 'GPS Pin',
+        name: 'Name',
+        note: 'Note',
+      },
+      validation: {
+        description: 'Please enter a short description or choose one of the quick options.',
+        date: 'Please select your preferred date.',
+        city: 'Please enter your city name.',
+        district: 'Please enter your district or neighborhood.',
+        name: 'Please enter your full name.',
+      },
     },
   },
 };

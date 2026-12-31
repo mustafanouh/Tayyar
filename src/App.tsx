@@ -4,13 +4,20 @@ import { LoadingScreen } from './components/LoadingScreen';
 import { ProjectModal } from './components/ProjectModal';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import {
+  CategoryProjectsPage,
+  ProjectCategoryId,
+} from './components/CategoryProjectsPage';
+import {
   AboutSection,
   ContactSection,
   Footer,
   HeroSection,
-  ProjectsSection,
   ServicesSection,
 } from './components/Sections';
+import {
+  ServiceRequestPage,
+  ServiceRequestPrefill,
+} from './components/ServiceRequestPage';
 import { SettingsDrawer } from './components/SettingsDrawer';
 import { ThreeBackground } from './components/ThreeBackground';
 import { ProjectItem } from './data/content';
@@ -41,6 +48,13 @@ function loadInitialSettings(): UserSettings {
   }
 }
 
+function parseProjectCategoryHash(hash: string): ProjectCategoryId | null {
+  if (hash === '#projects/residential') return 'residential';
+  if (hash === '#projects/industrial') return 'industrial';
+  if (hash === '#projects/solar') return 'solar';
+  return null;
+}
+
 export function App() {
   const [settings, setSettings] = useState<UserSettings>(() =>
     typeof window !== 'undefined' ? loadInitialSettings() : DEFAULT_SETTINGS
@@ -49,6 +63,13 @@ export function App() {
   const [modalList, setModalList] = useState<ProjectItem[]>([]);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [contactMessage, setContactMessage] = useState<string>('');
+  const [isRequestPage, setIsRequestPage] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.location.hash === '#request' : false
+  );
+  const [projectsCategoryPage, setProjectsCategoryPage] = useState<ProjectCategoryId | null>(() =>
+    typeof window !== 'undefined' ? parseProjectCategoryHash(window.location.hash) : null
+  );
+  const [requestPrefill, setRequestPrefill] = useState<ServiceRequestPrefill | null>(null);
   const currentPalette = getPaletteById(settings.paletteId);
   const lastDarkPaletteRef = useRef<string>(
     currentPalette.mode === 'dark' ? currentPalette.id : 'forest-volt'
@@ -109,6 +130,16 @@ export function App() {
     }
   }, [settings]);
 
+  useEffect(() => {
+    const syncHash = () => {
+      const hash = window.location.hash;
+      setIsRequestPage(hash === '#request');
+      setProjectsCategoryPage(parseProjectCategoryHash(hash));
+    };
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, []);
+
   const updateSettings = useCallback((patch: Partial<UserSettings>) => {
     setSettings((prev) => ({ ...prev, ...patch }));
   }, []);
@@ -140,9 +171,14 @@ export function App() {
     });
   }, []);
 
-  const handleJumpToProjects = useCallback(() => {
-    const el = document.getElementById('projects');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const handleOpenCategoryProjects = useCallback((cat: ProjectCategoryId) => {
+    setIsRequestPage(false);
+    setProjectsCategoryPage(cat);
+    const targetHash = `#projects/${cat}`;
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const handleOpenProject = useCallback((project: ProjectItem, listContext: ProjectItem[]) => {
@@ -164,20 +200,57 @@ export function App() {
     [activeProject, modalList]
   );
 
+  const handleOpenRequest = useCallback((prefill?: ServiceRequestPrefill) => {
+    setRequestPrefill(prefill ?? null);
+    setProjectsCategoryPage(null);
+    setIsRequestPage(true);
+    if (window.location.hash !== '#request') {
+      window.location.hash = 'request';
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleNavigateSection = useCallback((sectionId: string) => {
+    const scrollToTarget = () => {
+      if (sectionId === 'hero') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    const isOnSubPage =
+      window.location.hash === '#request' ||
+      parseProjectCategoryHash(window.location.hash) !== null;
+
+    if (isOnSubPage) {
+      setIsRequestPage(false);
+      setProjectsCategoryPage(null);
+      window.history.pushState(null, '', sectionId === 'hero' ? window.location.pathname : `#${sectionId}`);
+      window.setTimeout(scrollToTarget, 60);
+    } else {
+      window.history.replaceState(null, '', sectionId === 'hero' ? window.location.pathname : `#${sectionId}`);
+      scrollToTarget();
+    }
+  }, []);
+
   const handleRequestSimilar = useCallback(
     (project: ProjectItem) => {
       setActiveProject(null);
       const title = settings.lang === 'ar' ? project.titleAr : project.titleEn;
       const cap = settings.lang === 'ar' ? project.capacityAr : project.capacityEn;
-      setContactMessage(
+      const desc =
         settings.lang === 'ar'
-          ? `أرغب في طلب عرض سعر لمشروع مشابه لـ "${title}" (${cap}).`
-          : `I would like to request a quote for a project similar to "${title}" (${cap}).`
-      );
-      const el = document.getElementById('contact');
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          ? `أرغب في طلب خدمة لمشروع مشابه لـ "${title}" (${cap}).`
+          : `I would like to request service for a project similar to "${title}" (${cap}).`;
+      setContactMessage(desc);
+      handleOpenRequest({
+        service: project.category,
+        description: desc,
+      });
     },
-    [settings.lang]
+    [settings.lang, handleOpenRequest]
   );
 
   const currentModalIndex = activeProject
@@ -202,29 +275,47 @@ export function App() {
         onToggleTheme={handleToggleTheme}
         onToggleLang={handleToggleLang}
         onOpenSettings={() => setSettingsOpen(true)}
+        onOpenRequest={() => handleOpenRequest()}
+        onNavigateSection={handleNavigateSection}
       />
-      <ScrollProgressBar />
+      {!isRequestPage && !projectsCategoryPage && <ScrollProgressBar />}
 
       {/* Main Content */}
       <main className="relative z-10">
-        <HeroSection lang={settings.lang} />
-        <ServicesSection
-          lang={settings.lang}
-          onJumpToProjects={handleJumpToProjects}
-        />
-        <ProjectsSection
-          lang={settings.lang}
-          layout={settings.projectsLayout}
-          onOpenProject={handleOpenProject}
-        />
-        <AboutSection lang={settings.lang} />
-        <ContactSection
-          lang={settings.lang}
-          prefillMessage={contactMessage}
-        />
+        {isRequestPage ? (
+          <ServiceRequestPage
+            key={`${requestPrefill?.service ?? 'default'}-${requestPrefill?.description ?? ''}`}
+            lang={settings.lang}
+            prefill={requestPrefill}
+            onBackHome={() => handleNavigateSection('hero')}
+          />
+        ) : projectsCategoryPage ? (
+          <CategoryProjectsPage
+            key={projectsCategoryPage}
+            category={projectsCategoryPage}
+            lang={settings.lang}
+            layout={settings.projectsLayout}
+            onBackHome={() => handleNavigateSection('services')}
+            onOpenProject={handleOpenProject}
+            onRequestService={(cat) => handleOpenRequest({ service: cat })}
+          />
+        ) : (
+          <>
+            <HeroSection lang={settings.lang} onOpenRequest={() => handleOpenRequest()} />
+            <ServicesSection
+              lang={settings.lang}
+              onOpenCategoryProjects={handleOpenCategoryProjects}
+            />
+            <AboutSection lang={settings.lang} />
+            <ContactSection
+              lang={settings.lang}
+              prefillMessage={contactMessage}
+            />
+          </>
+        )}
       </main>
 
-      <Footer lang={settings.lang} />
+      {!isRequestPage && !projectsCategoryPage && <Footer lang={settings.lang} />}
 
       {/* Color & Layout Settings Drawer */}
       <SettingsDrawer
